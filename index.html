@@ -1,49 +1,25 @@
 <!DOCTYPE html>
-<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loja V.J - Diversos</title><style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f2f2f2}
-header{background:#111;color:#fff;padding:20px;text-align:center}
-header h1{margin:0;font-size:28px}header h1 span{color:#25D366}
-header p{margin:5px;color:#ccc}
-.search{padding:12px} .search input{width:100%;padding:13px;border-radius:25px;border:1px solid #ddd;font-size:16px}
-.filtros{display:flex;gap:8px;overflow:auto;padding:0 12px} .filtros button{border:1px solid #ddd;background:#fff;padding:8px 16px;border-radius:20px;white-space:nowrap}
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loja V.J</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f5f5f5;padding-bottom:80px}
+header{background:#111;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:22px}
+header p{font-size:13px;color:#25D366}
+.search{padding:10px}
+.search input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:15px}
+.filtros{display:flex;gap:8px;padding:0 10px 10px;overflow-x:auto}
+.filtros button{padding:8px 15px;border:none;border-radius:20px;background:#fff;white-space:nowrap;cursor:pointer}
 .filtros button.ativo{background:#111;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:12px}
-.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0001}
-.card img{width:100%;height:170px;object-fit:cover}
-.card div{padding:10px} .price{color:#111;font-weight:bold;font-size:19px}
-.badge{background:#ffeb3b;font-size:11px;padding:3px 7px;border-radius:10px;font-weight:bold}
-.btn{display:block;background:#25D366;color:#fff;text-align:center;padding:11px;border-radius:9px;text-decoration:none;margin-top:8px;font-weight:bold}
-footer{text-align:center;padding:20px;color:#888;font-size:13px}
-</style></head><body>
-<header><h1>Loja <span>V.J</span></h1><p>📦 Diversos • Qualidade • Entrega Rápida • Matola / Maputo</p></header>
-<div class="search"><input id="busca" placeholder="🔍 Pesquisar produto... ex: telefone, roupa, ténis" oninput="mostrar()"></div>
-<div class="filtros" id="filtros">
-<button class="ativo" onclick="filtrar('Todos',this)">Todos</button>
-<button onclick="filtrar('Novo',this)">Novo</button>
-<button onclick="filtrar('Usado',this)">Usado</button>
-<button onclick="filtrar('Promoção',this)">🔥 Promoção</button>
-</div>
-<p style="text-align:center" id="status">A carregar produtos...</p>
-<div class="grid" id="grid"></div>
-<footer>Loja V.J © 2026 - Feito em Moçambique 🇲🇿<br>Encomenda pelo WhatsApp 👇</footer>
-<script>
-const API="https://script.google.com/macros/s/AKfycbwUtaxEGSMCaFoXO6CYdy2N-KRbUtaxLWLNFKX_x4RTRS-SUn5kPGwrt-TLnvK-063K/exec";
-let todos=[], filtroAtual='Todos';
-function filtrar(f,btn){filtroAtual=f;document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('ativo'));btn.classList.add('ativo');mostrar();}
-function mostrar(){
-let busca=document.getElementById('busca').value.toLowerCase();
-let lista=todos.filter(p=>{
-let okFiltro = filtroAtual=='Todos' || (p.tipo||'').toLowerCase().includes(filtroAtual.toLowerCase());
-let okBusca = (p.nome+' '+p.descricao).toLowerCase().includes(busca);
-return okFiltro && okBusca;
-});
-document.getElementById('status').innerText = lista.length ? lista.length+" produtos encontrados" : "Nenhum produto. Adiciona no Admin!";
-document.getElementById('grid').innerHTML = lista.map(p=>`
-<div class="card"><img src="${p.foto||'https://via.placeholder.com/300?text=Loja+V.J'}">
-<div><span class="badge">${p.tipo||'Novo'}</span><br><b>${p.nome}</b><br><small>${p.descricao||''}</small><br>
-<span class="price">${p.preco} MT</span><br><small>⏰ Validade: ${p.validade||'--'}</small>
-<a class="btn" target="_blank" href="https://wa.me/${p.whatsapp}?text=${encodeURIComponent('Olá Loja V.J! Quero: '+p.nome+' - '+p.preco+' MT')}">💬 Comprar no WhatsApp</a>
-</div></div>`).join('');
-}
-fetch(API).then(r=>r.json()).then(d=>{todos=d;mostrar();}).catch(()=>{document.getElementById('status').innerText="Erro a carregar. Adiciona produtos no Admin."});
-</script></body></html>
+#lista{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.card img{width:100%;height:150px;object-fit:cover;background:#eee}
+.card .info{padding:10px}
+.card h3{font-size:14px}
+.card p{font-size:12px;color:#666;margin:4px 0}
+.preco{font-weight:bold;color:#111;font-size:16px}
+.btn{ display:block;background:#25D366;color:#fff;text-align:center;padding:10px
