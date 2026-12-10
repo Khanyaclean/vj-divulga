@@ -1,48 +1,49 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VJ Divulga - Divulgamos o teu Negócio em Matola</title>
-<style>body{margin:0;font-family:Arial;background:#fff;color:#222}header{background:#6a00ff;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center}header b{font-size:20px}.btn{background:#ff6b00;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:700;display:inline-block}.hero{background:#6a00ff;color:#fff;text-align:center;padding:35px 15px 45px}.hero h1{font-size:32px;line-height:1.2;margin:10px 0}.hero p{opacity:.9}.badge{background:#fff;color:#6a00ff;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700}.card{background:#fff;border:1px solid #eee;border-radius:16px;padding:18px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.06)}section{padding:25px 15px;max-width:1000px;margin:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.price{font-size:32px;color:#6a00ff;font-weight:900}.whatsapp{position:fixed;bottom:18px;right:18px;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}@media(max-width:600px){.grid{grid-template-columns:1fr}.hero h1{font-size:28px}}</style></head>
-<body>
-<header><b>VJ Divulga</b><a href="https://wa.me/258879143639" class="btn" style="padding:8px 14px;font-size:13px">Quero divulgar</a></header>
-<div class="hero">
-<span class="badge">🔥 VAGAS LIMITADAS - MATOLA / MAPUTO</span>
-<h1>O teu negócio conhecido<br>por toda gente em 48h</h1>
-<p>Divulgamos a tua marca, projeto ou negócio para quem realmente compra em Matola e Maputo.</p>
-<p style="font-size:14px">✅ Sem seguidores ✅ Sem site ✅ Nós fazemos tudo por ti</p>
-<a href="https://wa.me/258879143639?text=Ol%C3%A1%20VJ%20Divulga%2C%20quero%20divulgar%20o%20meu%20neg%C3%B3cio" class="btn">Quero divulgar o meu negócio →</a>
-<p style="margin-top:12px;font-size:13px">Resposta rápida no WhatsApp • 879143639</p>
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loja V.J - Diversos</title><style>
+*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f2f2f2}
+header{background:#111;color:#fff;padding:20px;text-align:center}
+header h1{margin:0;font-size:28px}header h1 span{color:#25D366}
+header p{margin:5px;color:#ccc}
+.search{padding:12px} .search input{width:100%;padding:13px;border-radius:25px;border:1px solid #ddd;font-size:16px}
+.filtros{display:flex;gap:8px;overflow:auto;padding:0 12px} .filtros button{border:1px solid #ddd;background:#fff;padding:8px 16px;border-radius:20px;white-space:nowrap}
+.filtros button.ativo{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:12px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0001}
+.card img{width:100%;height:170px;object-fit:cover}
+.card div{padding:10px} .price{color:#111;font-weight:bold;font-size:19px}
+.badge{background:#ffeb3b;font-size:11px;padding:3px 7px;border-radius:10px;font-weight:bold}
+.btn{display:block;background:#25D366;color:#fff;text-align:center;padding:11px;border-radius:9px;text-decoration:none;margin-top:8px;font-weight:bold}
+footer{text-align:center;padding:20px;color:#888;font-size:13px}
+</style></head><body>
+<header><h1>Loja <span>V.J</span></h1><p>📦 Diversos • Qualidade • Entrega Rápida • Matola / Maputo</p></header>
+<div class="search"><input id="busca" placeholder="🔍 Pesquisar produto... ex: telefone, roupa, ténis" oninput="mostrar()"></div>
+<div class="filtros" id="filtros">
+<button class="ativo" onclick="filtrar('Todos',this)">Todos</button>
+<button onclick="filtrar('Novo',this)">Novo</button>
+<button onclick="filtrar('Usado',this)">Usado</button>
+<button onclick="filtrar('Promoção',this)">🔥 Promoção</button>
 </div>
-<section>
-<h2 style="text-align:center">Como funciona?</h2>
-<div class="grid">
-<div class="card"><h3>1. Tu mandas</h3><p>Nome, foto, o que vendes e preço no WhatsApp.</p></div>
-<div class="card"><h3>2. Nós publicamos</h3><p>Publicamos no site + Status + Facebook em 48h.</p></div>
-<div class="card"><h3>3. Tu vendes</h3><p>Os clientes falam direto contigo no teu WhatsApp.</p></div>
-<div class="card"><h3>⭐ Destaque</h3><p>Quem paga Destaque fica no topo e vende mais rápido.</p></div>
-</div>
-</section>
-<section style="background:#f8f5ff">
-<h2 style="text-align:center">Preços de Divulgação</h2>
-<div class="grid">
-<div class="card"><h3>Normal</h3><div class="price">200 <small>MT</small></div><p>7 dias no mural</p><a href="https://wa.me/258879143639?text=Quero%20Divulga%C3%A7%C3%A3o%20Normal%20200%20MT" class="btn">Quero Normal</a></div>
-<div class="card" style="border:2px solid #6a00ff"><h3>⭐ Destaque 7 dias</h3><div class="price">350 <small>MT</small></div><p>Em destaque + Status</p><a href="https://wa.me/258879143639?text=Quero%20Destaque%207%20dias%20350%20MT" class="btn">Quero Destaque</a></div>
-<div class="card" style="border:2px solid #ff0000"><h3>🔥 Topo 30 dias</h3><div class="price">500 <small>MT</small></div><p>No topo do site 30 dias</p><a href="https://wa.me/258879143639?text=Quero%20Topo%2030%20dias%20500%20MT" class="btn">Quero Topo</a></div>
-<div class="card"><h3>👑 Site Completo</h3><div class="price">1.500 <small>MT</small></div><p>Site próprio + divulgação</p><a href="https://wa.me/258879143639?text=Quero%20Site%20Completo%201500%20MT" class="btn">Quero Site</a></div>
-</div>
-                                                                               </section>
-                                                                               <section>
-<h2 style="text-align:center">🔥 Mural - Negócios em Destaque</h2>
-<p style="text-align:center">Estes negócios estão a vender agora em Matola</p>
-<div style="text-align:center;margin-bottom:15px">
-<button style="padding:8px 14px;border-radius:20px;border:1px solid #6a00ff;background:#6a00ff;color:#fff">Todos</button>
-<button style="padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:#fff">Comida</button>
-<button style="padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:#fff">Beleza</button>
-<button style="padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:#fff">Roupa</button>
-</div>
-<div class="grid">
-<div class="card" style="border:2px solid #ff0000"><span style="background:#ff0000;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px">🔥 TOPO 30 DIAS</span><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400" style="width:100%;border-radius:12px;margin-top:10px"><h3>Barbearia do Zé</h3><p>Corte + Barba - Matola</p><p><b>300 MT</b></p><p style="font-size:12px;color:#888">Válido até: 10 Jan 2027</p><a href="https://wa.me/258879143639?text=Quero%20falar%20com%20a%20Barbearia%20do%20Zé" class="btn">Falar no WhatsApp</a></div>
-<div class="card" style="border:2px solid #ff6b00"><span style="background:#ff6b00;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px">⭐ DESTAQUE 7 DIAS</span><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400" style="width:100%;border-radius:12px;margin-top:10px"><h3>Pizzaria da Maria</h3><p>Pizza Grande - Entrega Matola</p><p><b>800 MT</b></p><p style="font-size:12px;color:#888">Válido até: 17 Dez 2026</p><a href="https://wa.me/258879143639?text=Quero%20Pizzaria%20da%20Maria" class="btn">Falar no WhatsApp</a></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=400" style="width:100%;border-radius:12px"><h3>Salão Bela Pele</h3><p>Tranças + Manicure</p><p><b>500 MT</b></p><a href="https://wa.me/258879143639?text=Quero%20Salão%20Bela%20Pele" class="btn">Falar no WhatsApp</a></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400" style="width:100%;border-radius:12px"><h3>Loja Moda Matola</h3><p>Roupa Feminina - Novidades</p><p><b>750 MT</b></p><a href="https://wa.me/258879143639?text=Quero%20Loja%20Moda%20Matola" class="btn">Falar no WhatsApp</a></div>
-</div>
-</section>
-<section style="background:#6a00ff;color:#fff;text-align:center;border-radius:16px;margin:15px">
-<h2>Queres o teu negócio aqui?</h2><p>Começa hoje com 200 MT e aparece para toda Matola.</p>
+<p style="text-align:center" id="status">A carregar produtos...</p>
+<div class="grid" id="grid"></div>
+<footer>Loja V.J © 2026 - Feito em Moçambique 🇲🇿<br>Encomenda pelo WhatsApp 👇</footer>
+<script>
+const API="https://script.google.com/macros/s/AKfycbwUtaxEGSMCaFoXO6CYdy2N-KRbUtaxLWLNFKX_x4RTRS-SUn5kPGwrt-TLnvK-063K/exec";
+let todos=[], filtroAtual='Todos';
+function filtrar(f,btn){filtroAtual=f;document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('ativo'));btn.classList.add('ativo');mostrar();}
+function mostrar(){
+let busca=document.getElementById('busca').value.toLowerCase();
+let lista=todos.filter(p=>{
+let okFiltro = filtroAtual=='Todos' || (p.tipo||'').toLowerCase().includes(filtroAtual.toLowerCase());
+let okBusca = (p.nome+' '+p.descricao).toLowerCase().includes(busca);
+return okFiltro && okBusca;
+});
+document.getElementById('status').innerText = lista.length ? lista.length+" produtos encontrados" : "Nenhum produto. Adiciona no Admin!";
+document.getElementById('grid').innerHTML = lista.map(p=>`
+<div class="card"><img src="${p.foto||'https://via.placeholder.com/300?text=Loja+V.J'}">
+<div><span class="badge">${p.tipo||'Novo'}</span><br><b>${p.nome}</b><br><small>${p.descricao||''}</small><br>
+<span class="price">${p.preco} MT</span><br><small>⏰ Validade: ${p.validade||'--'}</small>
+<a class="btn" target="_blank" href="https://wa.me/${p.whatsapp}?text=${encodeURIComponent('Olá Loja V.J! Quero: '+p.nome+' - '+p.preco+' MT')}">💬 Comprar no WhatsApp</a>
+</div></div>`).join('');
+}
+fetch(API).then(r=>r.json()).then(d=>{todos=d;mostrar();}).catch(()=>{document.getElementById('status').innerText="Erro a carregar. Adiciona produtos no Admin."});
+</script></body></html>
