@@ -3,141 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VJ Divulga 📢 - Publicidade em Maputo</title>
+<title>VJ-Divulga | Maputo</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f0f2f5;padding-bottom:90px}
-header{background:#111;color:#fff;padding:12px 15px;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center}
-header h1{font-size:20px}
-header a{background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:bold}
-.stories{display:flex;gap:10px;overflow-x:auto;padding:12px;background:#fff;margin-bottom:10px}
-.story{min-width:70px;text-align:center;cursor:pointer}
-.story img,.story div{width:65px;height:65px;border-radius:50%;object-fit:cover;border:3px solid #ff0050}
-.story p{font-size:11px;margin-top:4px}
-.search{padding:0 10px 10px}
-.search input{width:100%;padding:12px;border-radius:20px;border:1px solid #ddd}
-.filtros{display:flex;gap:8px;padding:0 10px 10px;overflow-x:auto}
-.filtros button{padding:8px 16px;border:none;border-radius:20px;background:#fff;white-space:nowrap;cursor:pointer}
-.filtros button.ativo{background:#111;color:#fff}
-.feed{padding:0 10px}
-.card{background:#fff;border-radius:14px;margin-bottom:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.1)}
-.card-top{display:flex;align-items:center;gap:10px;padding:10px}
-.card-top img{width:42px;height:42px;border-radius:50%;object-fit:cover}
-.card-top b{font-size:14px}
-.card-top small{color:#888;font-size:11px;display:block}
-.card video,.card .foto{width:100%;max-height:420px;object-fit:cover;background:#000;display:block}
-.card .info{padding:12px}
-.card .info h3{font-size:16px}
-.card .info p{font-size:13px;color:#555;margin:5px 0}
-.preco{font-weight:bold;font-size:17px}
-.btns{display:flex;gap:8px;margin-top:10px}
-.btns a{flex:1;text-align:center;padding:11px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:14px}
-.wa{background:#25D366;color:#fff}
-.ver{background:#111;color:#fff}
-.views{font-size:12px;color:#888;margin-top:6px}
-.anunciar{background:linear-gradient(135deg,#ff0050,#ff8a00);color:#fff;padding:20px;border-radius:14px;margin:10px;text-align:center}
-.anunciar h2{font-size:20px}
-.anunciar p{font-size:13px;margin:8px 0}
-.anunciar a{display:block;background:#fff;color:#000;padding:13px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px}
-.precos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px}
-.preco-box{background:#fff;padding:12px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.preco-box b{font-size:18px}
-.preco-box span{font-size:12px;color:#666;display:block}
-#adminBtn{position:fixed;bottom:15px;right:15px;background:#ff0050;color:#fff;border:none;padding:13px 18px;border-radius:30px;cursor:pointer;z-index:30;font-weight:bold}
-#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:40;overflow:auto}
-#modal .box{background:#fff;margin:20px;padding:20px;border-radius:14px}
-#modal input,#modal select,#modal textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
-#modal button{width:100%;padding:12px;background:#111;color:#fff;border:none;border-radius:8px;margin-top:10px}
-#msg{text-align:center;padding:15px;color:#666}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f5f5;padding-bottom:80px}
+header{background:#111;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:22px}
+header h1 span{color:#25D366}
+header p{font-size:13px;opacity:.8}
+.btn-top{display:block;background:#25D366;color:#fff;text-align:center;padding:12px;margin:12px;border-radius:10px;text-decoration:none;font-weight:bold}
+.search{margin:12px}
+.search input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 12px}
+.cats button{padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;white-space:nowrap}
+.cats button.ativo{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card img{width:100%;height:150px;object-fit:cover}
+.card .info{padding:10px}
+.card h3{font-size:14px}
+.card .preco{color:#25D366;font-weight:bold;margin:6px 0}
+.card a{display:block;background:#25D366;color:#fff;text-align:center;padding:10px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:13px}
+footer{text-align:center;padding:20px;font-size:12px;color:#888}
 </style>
 </head>
 <body>
-<span>👀 0 pessoas interessadas</span><header><h1>VJ DIVULGA 📢</h1><a href="https://wa.me/258879143639?text=Quero%20anunciar%20na%20VJ%20Divulga">+ Anunciar</a></header>
+<header>
+<h1>VJ-<span>Divulga</span></h1>
+<p>Os melhores negócios de Maputo e Matola</p>
+</header>
 
-<div class="stories" id="stories"></div>
-<div class="search"><input id="busca" placeholder="🔍 Pesquisar loja, produto..." oninput="mostrar()"></div>
+<a class="btn-top" href="https://wa.me/258879143639?text=Ol%C3%A1%20VJ-Divulga!%20Quero%20anunciar%20o%20meu%20neg%C3%B3cio">+ ANUNCIAR O MEU NEGÓCIO</a>
 
-<div class="anunciar">
-<h2>🚀 A tua loja aqui!</h2>
-<p>Vídeo + Foto no Feed + Story por 7 dias. Milhares veem em Maputo!</p>
-<a href="https://wa.me/258879143639?text=Olá!%20Quero%20anunciar%20a%20minha%20loja%20na%20VJ%20Divulga">QUERO ANUNCIAR AGORA →</a>
+<div class="search"><input id="pesquisa" placeholder="🔍 Pesquisar produto..." onkeyup="filtrar()"></div>
+
+<div class="cats">
+<button class="ativo" onclick="filtrarCat('Todos',this)">Todos</button>
+<button onclick="filtrarCat('Moda',this)">Moda</button>
+<button onclick="filtrarCat('Comida',this)">Comida</button>
+<button onclick="filtrarCat('Eletrónica',this)">Eletrónica</button>
+<button onclick="filtrarCat('Beleza',this)">Beleza</button>
 </div>
 
-<div class="precos">
-<div class="preco-box"><b>200 MT</b><span>7 Dias<br>Foto + Feed</span></div>
-<div class="preco-box" style="border:2px solid #ff0050"><b>350 MT ⭐</b><span>7 Dias<br>Vídeo + Story</span></div>
-<div class="preco-box"><b>800 MT</b><span>30 Dias<br>Tudo + Destaque</span></div>
+<div class="grid" id="produtos"></div>
+
+<div style="text-align:center;padding:10px">
+<a href="https://wa.me/258879143639?text=Ol%C3%A1!%20Quero%20anunciar" style="background:#111;color:#fff;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block">QUERO ANUNCIAR AGORA</a>
+<p style="margin-top:10px;font-size:12px;color:#888">👀 Cliques no WhatsApp: <span id="totalCliques">0</span></p>
 </div>
 
-<div class="filtros">
-<button class="ativo" onclick="filtrar('Todos',this)">Todos</button>
-<button onclick="filtrar('Roupa',this)">Roupa</button>
-<button onclick="filtrar('Calçado',this)">Calçado</button>
-<button onclick="filtrar('Acessórios',this)">Acessórios</button>
-<button onclick="filtrar('Eletrónica',this)">Eletrónica</button>
-<button onclick="filtrar('Comida',this)">Comida</button>
-</div>
-
-<div id="msg">A carregar anúncios...</div>
-<div class="feed" id="lista"></div>
-
-<button id="adminBtn" onclick="abrirAdmin()">+ Publicar Anúncio</button>
-
-<div id="modal"><div class="box">
-<h2>Publicar Anúncio</h2>
-<input id="f_nome" placeholder="Nome da Loja / Produto">
-<input id="f_desc" placeholder="Descrição do anúncio">
-<input id="f_preco" placeholder="Preço ex: 1500" type="number">
-<input id="f_whats" placeholder="WhatsApp da loja ex: 25884...">
-<input id="f_foto" placeholder="Link da FOTO ou VÍDEO (YouTube / imgbb)">
-<select id="f_tipo"><option>Roupa</option><option>Calçado</option><option>Acessórios</option><option>Eletrónica</option><option>Comida</option><option>Outros</option></select>
-<input id="f_validade" placeholder="Dias de publicidade ex: 7">
-<button onclick="salvar()">Publicar Anúncio</button>
-<button onclick="fechar()" style="background:#ccc;color:#000">Fechar</button>
-<p style="font-size:12px;color:#666;margin-top:10px">Dica: Para vídeo, cola link do YouTube ou do vídeo. Para foto, cola link do imgbb.</p>
-</div></div>
+<footer>VJ-Divulga © 2026 - Matola / Maputo<br>WhatsApp: 879 143 639</footer>
 
 <script>
-const API = "https://script.google.com/macros/s/AKfycbzXkz_E0P-yi3Oe288T6EsxOgNHVaCOJX93kFib1a5h7ocOVe42cfW0YOm9mNpYSaSP/exec";
-const MEU_WHATS = "258879143639";
-let todos=[], filtro='Todos';
-function filtrar(t,btn){ filtro=t; document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('ativo')); btn.classList.add('ativo'); mostrar(); }
-function eVideo(url){ return url && (url.includes('.mp4') || url.includes('youtube') || url.includes('youtu.be')); }
+const PRODUTOS=[
+{nome:"Camisete",preco:"500 MT",cat:"Moda",foto:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400",wa:"258879143639"},
+{nome:"Pizza Familiar",preco:"850 MT",cat:"Comida",foto:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400",wa:"258879143639"},
+{nome:"Fone Bluetooth",preco:"1200 MT",cat:"Eletrónica",foto:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400",wa:"258879143639"}
+];
+let catAtual='Todos';
 function mostrar(){
-  let lista = todos.filter(p => (filtro==='Todos'||p.tipo===filtro) && p.nome.toLowerCase().includes(document.getElementById('busca').value.toLowerCase()));
-  document.getElementById('msg').innerText = lista.length ? '' : 'Nenhum anúncio ainda. Sê o primeiro!';
-  // Stories - mostra os 8 primeiros como stories
-  document.getElementById('stories').innerHTML = `<div class="story" onclick="abrirAdmin()"><div style="display:flex;align-items:center;justify-content:center;font-size:28px;background:#eee;border-color:#ccc">+</div><p>Anunciar</p></div>` + todos.slice(0,8).map(p=>`<div class="story"><img src="${p.foto && !eVideo(p.foto) ? p.foto : 'https://via.placeholder.com/100?text=VJ'}"><p>${p.nome.split(' ')[0]}</p></div>`).join('');
-  document.getElementById('lista').innerHTML = lista.map(p=>{
-    let midia = '';
-    if(eVideo(p.foto)){
-      if(p.foto.includes('youtube')||p.foto.includes('youtu.be')){
-        let id = p.foto.split('v=')[1]?.split('&')[0] || p.foto.split('/').pop();
-        midia = `<iframe width="100%" height="300" src="https://www.youtube.com/embed/${id}" frameborder="0" allowfullscreen></iframe>`;
-      } else { midia = `<video controls autoplay muted loop playsinline src="${p.foto}"></video>`; }
-    } else { midia = `<img class="foto" src="${p.foto || 'https://via.placeholder.com/400?text=VJ+Divulga'}">`; }
-    return `<div class="card">
-    <div class="card-top"><img src="${!eVideo(p.foto) && p.foto ? p.foto : 'https://via.placeholder.com/100?text=VJ'}"><div><b>${p.nome}</b><small>📢 Patrocinado • Maputo • Agora</small></div></div>
-    ${midia}
-    <div class="info"><h3>${p.nome}</h3><p>${p.descricao||''}</p><div class="preco">${p.preco} MT</div><div class="views">👁️ ${Math.floor(Math.random()*800)+200} visualizações • ❤️ ${Math.floor(Math.random()*100)+10}</div>
-    <div class="btns"><a class="wa" target="_blank" href="https://wa.me/${p.whatsapp}?text=${encodeURIComponent('Olá! Vi o anúncio '+p.nome+' na VJ Divulga')}">WhatsApp 💬</a><a class="ver" target="_blank" href="https://wa.me/${p.whatsapp}">Ver Loja</a></div>
-    </div></div>`;
-  }).join('');
+let q=document.getElementById('pesquisa').value.toLowerCase();
+let html='';
+PRODUTOS.forEach(p=>{
+if((catAtual=='Todos'||p.cat==catAtual)&&p.nome.toLowerCase().includes(q)){
+html+=`<div class="card"><img src="${p.foto}"><div class="info"><h3>${p.nome}</h3><div class="preco">${p.preco}</div><a href="https://wa.me/${p.wa}?text=Ol%C3%A1!%20Vi%20${p.nome}%20no%20VJ-Divulga">Pedir no WhatsApp</a></div></div>`;
 }
-window.carregar = function(d){ todos=d; mostrar(); };
-var s=document.createElement('script'); s.src=API+"?callback=carregar"; document.body.appendChild(s);
-function abrirAdmin(){ document.getElementById('modal').style.display='block'; }
-function fechar(){ document.getElementById('modal').style.display='none'; }
-function salvar(){
-  let d={nome:document.getElementById('f_nome').value, descricao:document.getElementById('f_desc').value, preco:document.getElementById('f_preco').value, whatsapp:document.getElementById('f_whats').value, foto:document.getElementById('f_foto').value, tipo:document.getElementById('f_tipo').value, validade:document.getElementById('f_validade').value};
-  if(!d.nome||!d.preco||!d.whatsapp){ alert('Preenche nome, preço e WhatsApp'); return; }
-  fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify(d)}).then(()=>{ alert('Anúncio publicado!'); location.reload(); });
+});
+document.getElementById('produtos').innerHTML=html||'<p style="grid-column:1/3;text-align:center">Nenhum produto encontrado</p>';
 }
+function filtrar(){mostrar()}
+function filtrarCat(c,btn){catAtual=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('ativo'));btn.classList.add('ativo');mostrar()}
+mostrar();
+
+// CONTADOR DE CLIQUES - conta toda a gente
+document.addEventListener('click',function(e){
+let a=e.target.closest('a[href*="wa.me"]');
+if(a){
+fetch('https://api.countapi.xyz/hit/vj-divulga-879143639/cliques').then(r=>r.json()).then(d=>{
+document.getElementById('totalCliques').innerText=d.value;
+}).catch(()=>{});
+}
+});
+fetch('https://api.countapi.xyz/get/vj-divulga-879143639/cliques').then(r=>r.json()).then(d=>{
+document.getElementById('totalCliques').innerText=d.value||0;
+}).catch(()=>{});
 </script>
-<script>
-document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
-a.addEventListener('click',()=>{
-fetch('https://api.countapi.xyz/hit/vj-divulga-879143639/cliques')
-})});
-</script></body>
+</body>
 </html>
