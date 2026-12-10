@@ -1,23 +1,23 @@
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin - Loja V.J</title><style>body{font-family:Arial;padding:20px;max-width:500px;margin:auto;background:#f2f2f2}h2{text-align:center}input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}button{width:100%;padding:15px;background:#111;color:#fff;border:0;border-radius:10px;font-size:16px;font-weight:bold}</style></head><body>
-<h2>🛍️ Loja V.J<br><small>Adicionar Produto</small></h2>
-<input id="nome" placeholder="Nome: ex: iPhone 11, Ténis Nike">
-<input id="descricao" placeholder="Descrição: ex: 128GB, novo na caixa">
-<input id="preco" placeholder="Preço MT" type="number">
-<input id="whatsapp" placeholder="Teu WhatsApp: 258840000000">
+<h2>Loja V.J - Adicionar Produto</h2>
+<input id="nome" placeholder="Nome">
+<input id="descricao" placeholder="Descricao">
+<input id="preco" placeholder="Preco MT" type="number">
+<input id="whatsapp" placeholder="WhatsApp 258879143639">
 <input id="foto" placeholder="Link da foto">
-<select id="tipo"><option>Novo</option><option>Usado</option><option>Promoção</option></select>
+<select id="tipo"><option>Novo</option><option>Usado</option><option>Promocao</option></select>
 <input id="validade" type="date">
-<button onclick="salvar()">✅ PUBLICAR NA LOJA V.J</button>
-<p id="msg" style="text-align:center"></p>
+<button onclick="salvar()">PUBLICAR NA LOJA V.J</button>
+<p id="msg"></p>
 <script>
 const API="https://script.google.com/macros/s/AKfycbwUtaxEGSMCaFoXO6CYdy2N-KRbUtaxLWLNFKX_x4RTRS-SUn5kPGwrt-TLnvK-063K/exec";
 async function salvar(){
 let d={nome:nome.value,descricao:descricao.value,preco:preco.value,whatsapp:whatsapp.value,foto:foto.value,tipo:tipo.value,validade:validade.value};
-if(!d.nome||!d.preco){msg.innerText="⚠️ Preenche nome e preço!";return;}
+if(!d.nome||!d.preco){msg.innerText="Preenche nome e preco!";return;}
 msg.innerText="A publicar...";
 await fetch(API,{method:'POST',body:JSON.stringify(d)});
-msg.innerText="✅ Publicado! Já está no site!";
+msg.innerText="Publicado! Ja esta no site!";
 nome.value=descricao.value=preco.value=foto.value='';
 }
 </script></body></html>
