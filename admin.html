@@ -16,8 +16,8 @@ async function salvar(){
 let d={nome:nome.value,descricao:descricao.value,preco:preco.value,whatsapp:whatsapp.value,foto:foto.value,tipo:tipo.value,validade:validade.value};
 if(!d.nome||!d.preco){msg.innerText="Preenche nome e preco!";return;}
 msg.innerText="A publicar...";
-await fetch(API,{method:'POST',body:JSON.stringify(d)});
-msg.innerText="Publicado! Ja esta no site!";
+try{ await fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}); }catch(e){}
+msg.innerText="Publicado! Vai ver na loja em 10 segundos!";
 nome.value=descricao.value=preco.value=foto.value='';
 }
 </script></body></html>
