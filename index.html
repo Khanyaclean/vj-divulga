@@ -135,6 +135,9 @@ function salvar(){
 }
 </script>
 <script>
-let c = localStorage.getItem('cliques') || 0;
+document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
+a.addEventListener('click',()=>{
+fetch('https://api.countapi.xyz/hit/vj-divulga-879143639/cliques')
+})});
 </script></body>
 </html>
