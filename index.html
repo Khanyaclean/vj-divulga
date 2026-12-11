@@ -10,6 +10,9 @@ body{background:#f2f2f2;padding-bottom:90px}
 .top{background:#111;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;position:sticky;top:0;z-index:20}
 .top b{font-size:20px;letter-spacing:1px}
 .top a{background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:13px}
+.social{display:flex;gap:8px;justify-content:center;padding:12px;background:#fff}
+.social a{text-decoration:none;padding:10px 16px;border-radius:20px;color:#fff;font-weight:bold;font-size:13px}
+.fb{background:#1877F2}.ig{background:#E1306C}.tt{background:#000}
 .stories{display:flex;gap:16px;padding:14px;background:#fff;overflow-x:auto}
 .story{text-align:center;min-width:70px}
 .story .circ{width:68px;height:68px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:28px;margin:auto;border:3px solid #e91e63;overflow:hidden}
@@ -43,10 +46,16 @@ body{background:#f2f2f2;padding-bottom:90px}
 .card .foot a{background:#25D366;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:13px}
 .float{position:fixed;bottom:20px;right:16px;background:#ff0055;color:#fff;padding:14px 18px;border-radius:25px;text-decoration:none;font-weight:800;box-shadow:0 8px 20px rgba(255,0,85,.4);z-index:30}
 .contador{text-align:center;font-size:13px;color:#666;padding:8px}
+.rodape{text-align:center;padding:20px;color:#888;font-size:13px}
 </style>
 </head>
 <body>
 <div class="top"><b>VJ DIVULGA 📣</b><a href="https://wa.me/258879143639?text=Ol%C3%A1!%20Quero%20anunciar">+ Anunciar</a></div>
+<div class="social">
+<a class="fb" href="https://www.facebook.com/profile.php?id=61585723621199">📘 Facebook</a>
+<a class="ig" href="https://instagram.com/vj.divulga">📸 Instagram</a>
+<a class="tt" href="https://tiktok.com/@vj.divulga">🎵 TikTok</a>
+</div>
 <div class="stories">
 <div class="story"><div class="circ plus">+</div><span>Anunciar</span></div>
 <div class="story"><div class="circ"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200"></div><span>Camisete</span></div>
@@ -69,6 +78,7 @@ body{background:#f2f2f2;padding-bottom:90px}
 </div>
 <div class="contador">👀 <b><span id="totalCliques">0</span></b> cliques no WhatsApp</div>
 <div class="feed" id="feed"></div>
+<div class="rodape">Segue-nos 👇<br><br><a href="https://www.facebook.com/profile.php?id=61585723621199">Facebook</a> • <a href="https://instagram.com/vj.divulga">Instagram</a> • <a href="https://tiktok.com/@vj.divulga">TikTok</a><br><br>VJ-Divulga © 2026 - Maputo</div>
 <a class="float" href="https://wa.me/258879143639?text=Ol%C3%A1!%20Quero%20publicar">+ Publicar Anúncio</a>
 <script>
 const PRODUTOS=[
@@ -90,9 +100,9 @@ function filtrarCat(c,b){catAtual=c;document.querySelectorAll('.cats button').fo
 mostrar();
 document.addEventListener('click',e=>{
 let a=e.target.closest('a[href*="wa.me"]');
-if(a){fetch('https://abacus.jasoncameron.dev/hit/vj-divulga-879143639/cliques').then(r=>r.json()).then(d=>{document.getElementById('totalCliques').innerText=d.value})}
+if(a){fetch('https://abacus.jasoncameron.dev/hit/vj-divulga-879143639/cliques',{keepalive:true}).then(r=>r.json()).then(d=>{document.getElementById('totalCliques').innerText=d.value})}
 });
-fetch('https://abacus.jasoncameron.dev/info/vj-divulga-879143639/cliques').then(r=>r.json()).then(d=>{document.getElementById('totalCliques').innerText=d.value||0});
+fetch('https://abacus.jasoncameron.dev/info/vj-divulga-879143639/cliques').then(r=>r.json()).then(d=>{let v=d.value;if(v<0)v=0;document.getElementById('totalCliques').innerText=v});
 </script>
 </body>
 </html>
