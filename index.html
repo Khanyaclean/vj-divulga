@@ -3,55 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VJ-Divulga | Maputo</title>
+<title>VJ-Divulga</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#f0f2f5}
-header{background:linear-gradient(135deg,#000,#0a3d1a);color:#fff;padding:22px 16px 30px;text-align:center;border-radius:0 0 25px 25px}
-header h1{font-size:30px;letter-spacing:1px}
-header h1 span{color:#25D366}
-header p{opacity:.85;font-size:14px;margin-top:4px}
-.top-btn{display:block;background:#25D366;color:#fff;text-align:center;padding:15px;margin:-18px 16px 0;border-radius:15px;text-decoration:none;font-weight:800;box-shadow:0 8px 20px rgba(37,211,102,.4);font-size:15px}
-.search{padding:14px 16px}
-.search input{width:100%;padding:14px 16px;border-radius:15px;border:none;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);font-size:14px;outline:none}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none}
-.cats button{padding:9px 16px;border-radius:25px;border:none;background:#fff;font-weight:600;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f2f2;padding-bottom:90px}
+.top{background:#111;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;position:sticky;top:0;z-index:20}
+.top b{font-size:20px;letter-spacing:1px}
+.top a{background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:13px}
+.stories{display:flex;gap:16px;padding:14px;background:#fff;overflow-x:auto}
+.story{text-align:center;min-width:70px}
+.story .circ{width:68px;height:68px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:28px;margin:auto;border:3px solid #e91e63;overflow:hidden}
+.story .circ img{width:100%;height:100%;object-fit:cover}
+.story .circ.plus{border-color:#ddd;background:#eee}
+.story span{font-size:12px;display:block;margin-top:5px}
+.search{padding:12px}
+.search input{width:100%;padding:14px 18px;border-radius:25px;border:1px solid #ddd;background:#fff;font-size:14px;outline:none}
+.banner{margin:0 12px;background:linear-gradient(135deg,#ff0055,#ff7a00);color:#fff;border-radius:18px;padding:22px 16px;text-align:center}
+.banner h2{font-size:26px}
+.banner p{margin:8px 0 16px;font-size:14px;opacity:.95}
+.banner a{display:block;background:#fff;color:#111;padding:14px;border-radius:12px;text-decoration:none;font-weight:800}
+.precos{display:flex;gap:10px;padding:12px;overflow-x:auto}
+.preco{background:#fff;min-width:130px;border-radius:15px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.preco.destaque{border:2px solid #e91e63}
+.preco b{font-size:20px}
+.preco span{display:block;font-size:12px;color:#888;margin-top:2px}
+.cats{display:flex;gap:8px;padding:0 12px 8px;overflow-x:auto}
+.cats button{padding:9px 16px;border-radius:20px;border:none;background:#fff;white-space:nowrap;font-size:14px}
 .cats button.ativo{background:#111;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 16px}
-.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.07)}
-.card img{width:100%;height:165px;object-fit:cover}
-.card .info{padding:12px}
-.card h3{font-size:15px}
-.card .preco{color:#00a651;font-weight:800;font-size:16px;margin:6px 0 10px}
-.card a{display:block;background:#25D366;color:#fff;text-align:center;padding:11px;border-radius:12px;text-decoration:none;font-weight:700;font-size:13px}
-.bottom{text-align:center;padding:20px 16px 30px}
-.bottom a{background:#111;color:#fff;padding:15px 25px;border-radius:15px;text-decoration:none;font-weight:800;display:inline-block}
-.contador{margin-top:14px;background:#fff;display:inline-block;padding:8px 16px;border-radius:20px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-footer{text-align:center;padding:10px;font-size:12px;color:#999}
+.feed{padding:6px 12px}
+.card{background:#fff;border-radius:18px;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card .head{display:flex;gap:10px;align-items:center;padding:12px}
+.card .head .ava{width:45px;height:45px;border-radius:50%;background:#ddd;overflow:hidden}
+.card .head .ava img{width:100%;height:100%;object-fit:cover}
+.card .head b{font-size:15px}
+.card .head small{color:#888;font-size:12px}
+.card img.foto{width:100%;height:320px;object-fit:cover;display:block}
+.card .foot{padding:12px;display:flex;justify-content:space-between;align-items:center}
+.card .foot .p{font-size:18px;font-weight:800}
+.card .foot a{background:#25D366;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:13px}
+.float{position:fixed;bottom:20px;right:16px;background:#ff0055;color:#fff;padding:14px 18px;border-radius:25px;text-decoration:none;font-weight:800;box-shadow:0 8px 20px rgba(255,0,85,.4);z-index:30}
+.contador{text-align:center;font-size:13px;color:#666;padding:8px}
 </style>
 </head>
 <body>
-<header><h1>VJ-<span>Divulga</span></h1><p>Os melhores negócios de Maputo e Matola 🔥</p></header>
-<a class="top-btn" href="https://wa.me/258879143639?text=Ol%C3%A1%20VJ-Divulga!%20Quero%20anunciar">+ ANUNCIAR O MEU NEGÓCIO</a>
-<div class="search"><input id="pesquisa" placeholder="🔍 Pesquisar produto, loja..." onkeyup="mostrar()"></div>
+<div class="top"><b>VJ DIVULGA 📣</b><a href="https://wa.me/258879143639?text=Ol%C3%A1!%20Quero%20anunciar">+ Anunciar</a></div>
+<div class="stories">
+<div class="story"><div class="circ plus">+</div><span>Anunciar</span></div>
+<div class="story"><div class="circ"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200"></div><span>Camisete</span></div>
+<div class="story"><div class="circ"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200"></div><span>Pizza</span></div>
+</div>
+<div class="search"><input id="pesquisa" placeholder="🔍 Pesquisar loja, produto..." onkeyup="mostrar()"></div>
+<div class="banner"><h2>🚀 A tua loja aqui!</h2><p>Vídeo + Foto no Feed + Story por 7 dias. Milhares veem em Maputo!</p><a href="https://wa.me/258879143639?text=Ol%C3%A1!%20Quero%20anunciar">QUERO ANUNCIAR AGORA →</a></div>
+<div class="precos">
+<div class="preco"><b>200 MT</b><span>7 Dias<br>Foto + Feed</span></div>
+<div class="preco destaque"><b>350 MT ⭐</b><span>7 Dias<br>Vídeo + Story</span></div>
+<div class="preco"><b>800 MT</b><span>30 Dias<br>Tudo + Destaque</span></div>
+</div>
 <div class="cats">
 <button class="ativo" onclick="filtrarCat('Todos',this)">Todos</button>
-<button onclick="filtrarCat('Moda',this)">👕 Moda</button>
-<button onclick="filtrarCat('Comida',this)">🍕 Comida</button>
-<button onclick="filtrarCat('Eletrónica',this)">📱 Eletrónica</button>
-<button onclick="filtrarCat('Beleza',this)">💄 Beleza</button>
+<button onclick="filtrarCat('Roupa',this)">Roupa</button>
+<button onclick="filtrarCat('Calçado',this)">Calçado</button>
+<button onclick="filtrarCat('Acessórios',this)">Acessórios</button>
+<button onclick="filtrarCat('Eletrónica',this)">Eletrónica</button>
+<button onclick="filtrarCat('Comida',this)">Comida</button>
 </div>
-<div class="grid" id="produtos"></div>
-<div class="bottom">
-<a href="https://wa.me/258879143639?text=Ol%C3%A1!%20Quero%20anunciar">QUERO ANUNCIAR AGORA 🚀</a><br>
 <div class="contador">👀 <b><span id="totalCliques">0</span></b> cliques no WhatsApp</div>
-</div>
-<footer>VJ-Divulga © 2026 • Matola / Maputo • 879 143 639</footer>
+<div class="feed" id="feed"></div>
+<a class="float" href="https://wa.me/258879143639?text=Ol%C3%A1!%20Quero%20publicar">+ Publicar Anúncio</a>
 <script>
 const PRODUTOS=[
-{nome:"Camisete",preco:"500 MT",cat:"Moda",foto:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",wa:"258879143639"},
-{nome:"Pizza Familiar",preco:"850 MT",cat:"Comida",foto:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500",wa:"258879143639"},
-{nome:"Fone Bluetooth",preco:"1200 MT",cat:"Eletrónica",foto:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",wa:"258879143639"}
+{nome:"Camisete",loja:"Camisete",local:"Maputo • Agora",preco:"500 MT",cat:"Roupa",foto:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600",wa:"258879143639"},
+{nome:"Pizza Familiar",loja:"Pizza House",local:"Matola • Agora",preco:"850 MT",cat:"Comida",foto:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600",wa:"258879143639"},
+{nome:"Fone Bluetooth",loja:"Tech Store",local:"Maputo • Agora",preco:"1200 MT",cat:"Eletrónica",foto:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",wa:"258879143639"}
 ];
 let catAtual='Todos';
 function mostrar(){
@@ -59,9 +82,9 @@ let q=document.getElementById('pesquisa').value.toLowerCase();
 let h='';
 PRODUTOS.forEach(p=>{
 if((catAtual=='Todos'||p.cat==catAtual)&&p.nome.toLowerCase().includes(q)){
-h+=`<div class="card"><img src="${p.foto}"><div class="info"><h3>${p.nome}</h3><div class="preco">${p.preco}</div><a href="https://wa.me/${p.wa}?text=Ol%C3%A1!%20Vi%20${p.nome}%20no%20VJ-Divulga">Pedir no WhatsApp</a></div></div>`;
+h+=`<div class="card"><div class="head"><div class="ava"><img src="${p.foto}"></div><div><b>${p.nome}</b><br><small>📣 Patrocinado • ${p.local}</small></div></div><img class="foto" src="${p.foto}"><div class="foot"><div><div class="p">${p.preco}</div><small>${p.loja}</small></div><a href="https://wa.me/${p.wa}?text=Ol%C3%A1!%20Vi%20${p.nome}%20no%20VJ-Divulga">Pedir no WhatsApp</a></div></div>`;
 }});
-document.getElementById('produtos').innerHTML=h||'<p style="grid-column:1/3;text-align:center">Nenhum produto</p>';
+document.getElementById('feed').innerHTML=h||'<p style="text-align:center">Nenhum produto</p>';
 }
 function filtrarCat(c,b){catAtual=c;document.querySelectorAll('.cats button').forEach(x=>x.classList.remove('ativo'));b.classList.add('ativo');mostrar()}
 mostrar();
