@@ -90,9 +90,9 @@ function filtrarCat(c,b){catAtual=c;document.querySelectorAll('.cats button').fo
 mostrar();
 document.addEventListener('click',e=>{
 let a=e.target.closest('a[href*="wa.me"]');
-if(a){fetch('https://api.countapi.xyz/hit/vj-divulga-879143639/cliques').then(r=>r.json()).then(d=>{document.getElementById('totalCliques').innerText=d.value}).catch(()=>{})}
+if(a){fetch('https://abacus.jasoncameron.dev/hit/vj-divulga-879143639/cliques').then(r=>r.json()).then(d=>{document.getElementById('totalCliques').innerText=d.value})}
 });
-fetch('https://api.countapi.xyz/get/vj-divulga-879143639/cliques').then(r=>r.json()).then(d=>{document.getElementById('totalCliques').innerText=d.value||0}).catch(()=>{});
+fetch('https://abacus.jasoncameron.dev/info/vj-divulga-879143639/cliques').then(r=>r.json()).then(d=>{document.getElementById('totalCliques').innerText=d.value||0});
 </script>
 </body>
 </html>
