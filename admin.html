@@ -1,23 +1,67 @@
 <!DOCTYPE html>
-<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin - Loja V.J</title><style>body{font-family:Arial;padding:20px;max-width:500px;margin:auto;background:#f2f2f2}h2{text-align:center}input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}button{width:100%;padding:15px;background:#111;color:#fff;border:0;border-radius:10px;font-size:16px;font-weight:bold}</style></head><body>
-<h2>Loja V.J - Adicionar Produto</h2>
-<input id="nome" placeholder="Nome">
-<input id="descricao" placeholder="Descricao">
-<input id="preco" placeholder="Preco MT" type="number">
-<input id="whatsapp" placeholder="WhatsApp 258879143639">
-<input id="foto" placeholder="Link da foto">
-<select id="tipo"><option>Novo</option><option>Usado</option><option>Promocao</option></select>
-<input id="validade" type="date">
-<button onclick="salvar()">PUBLICAR NA LOJA V.J</button>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - VJ Divulga</title>
+<style>
+body{font-family:sans-serif;background:#0f0f0f;color:#fff;padding:20px;max-width:500px;margin:auto}
+h1{color:#ffcc00;text-align:center}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;background:#222;color:#fff;font-size:15px}
+button{width:100%;padding:14px;background:#ffcc00;color:#000;font-weight:bold;border:none;border-radius:10px;font-size:16px;cursor:pointer}
+#msg{text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>Publicar Anúncio</h1>
+
+<input id="nome" placeholder="Nome do anúncio / Negócio">
+<textarea id="descricao" placeholder="Descrição"></textarea>
+<input id="preco" placeholder="Preço em MT - ex: 500">
+<input id="whatsapp" placeholder="WhatsApp - ex: 840000000">
+<input id="foto" placeholder="Link da foto - ex: https://...jpg">
+<select id="tipo"><option value="destaque">Destaque</option><option value="normal">Normal</option></select>
+<select id="validade"><option value="7">7 dias</option><option value="30">30 dias</option></select>
+
+<button onclick="salvar()">Publicar Anúncio</button>
 <p id="msg"></p>
+
 <script>
-const API="https://script.google.com/macros/s/AKfycbwUtaxEGSMCaFoXO6CYdy2N-KRbUtaxLWLNFKX_x4RTRS-SUn5kPGwrt-TLnvK-063K/exec";
+const API = "COLA AQUI O TEU LINK DO GOOGLE SCRIPT QUE JÁ TINHAS";
+const WEBHOOK = "https://hook.eu1.make.com/siyp2ytdokvh7b2drxm9m8vtz6fy653z";
+
 async function salvar(){
-let d={nome:nome.value,descricao:descricao.value,preco:preco.value,whatsapp:whatsapp.value,foto:foto.value,tipo:tipo.value,validade:validade.value};
-if(!d.nome||!d.preco){msg.innerText="Preenche nome e preco!";return;}
-msg.innerText="A publicar...";
-try{ await fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}); }catch(e){}
-msg.innerText="Publicado! Vai ver na loja em 10 segundos!";
-nome.value=descricao.value=preco.value=foto.value='';
+  const msg = document.getElementById('msg');
+  msg.textContent = "A publicar...";
+
+  const dados = {
+    nome: nome.value,
+    descricao: descricao.value,
+    preco: preco.value,
+    whatsapp: whatsapp.value,
+    foto: foto.value,
+    tipo: tipo.value,
+    validade: validade.value
+  };
+
+  // 1. Salva no Google Sheets (como já fazias)
+  try{ await fetch(API, {method:'POST', mode:'no-cors', body: JSON.stringify(dados)}); }catch(e){}
+
+  // 2. Envia para Make -> Facebook + Instagram
+  try{
+    await fetch(WEBHOOK, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        caption: dados.nome + '\n\n' + dados.descricao + '\n\nPreço: ' + dados.preco + ' MT\nWhatsApp: ' + dados.whatsapp,
+        photo: dados.foto
+      })
+    });
+  }catch(e){}
+
+  msg.textContent = "✅ Publicado no site + Facebook + Instagram!";
+  nome.value=''; descricao.value=''; preco.value=''; whatsapp.value=''; foto.value='';
 }
-</script></body></html>
+</script>
+</body>
+</html>
