@@ -14,7 +14,6 @@ button{width:100%;padding:14px;background:#ffcc00;color:#000;font-weight:bold;bo
 </head>
 <body>
 <h1>Publicar Anúncio</h1>
-
 <input id="nome" placeholder="Nome do anúncio / Negócio">
 <textarea id="descricao" placeholder="Descrição"></textarea>
 <input id="preco" placeholder="Preço em MT - ex: 500">
@@ -22,45 +21,21 @@ button{width:100%;padding:14px;background:#ffcc00;color:#000;font-weight:bold;bo
 <input id="foto" placeholder="Link da foto - ex: https://...jpg">
 <select id="tipo"><option value="destaque">Destaque</option><option value="normal">Normal</option></select>
 <select id="validade"><option value="7">7 dias</option><option value="30">30 dias</option></select>
-
 <button onclick="salvar()">Publicar Anúncio</button>
 <p id="msg"></p>
-
 <script>
-const API = "COLA AQUI O TEU LINK DO GOOGLE SCRIPT QUE JÁ TINHAS";
+const API = "https://script.google.com/macros/s/AKfycbwUtaxEGSMCaFoX06CYdy2N-KRbUtaxLWLNFKX_x4RTRS-SUn5kPGwrt-TLnvK-063K/exec";
 const WEBHOOK = "https://hook.eu1.make.com/siyp2ytdokvh7b2drxm9m8vtz6fy653z";
-
 async function salvar(){
-  const msg = document.getElementById('msg');
-  msg.textContent = "A publicar...";
-
-  const dados = {
-    nome: nome.value,
-    descricao: descricao.value,
-    preco: preco.value,
-    whatsapp: whatsapp.value,
-    foto: foto.value,
-    tipo: tipo.value,
-    validade: validade.value
-  };
-
-  // 1. Salva no Google Sheets (como já fazias)
-  try{ await fetch(API, {method:'POST', mode:'no-cors', body: JSON.stringify(dados)}); }catch(e){}
-
-  // 2. Envia para Make -> Facebook + Instagram
-  try{
-    await fetch(WEBHOOK, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        caption: dados.nome + '\n\n' + dados.descricao + '\n\nPreço: ' + dados.preco + ' MT\nWhatsApp: ' + dados.whatsapp,
-        photo: dados.foto
-      })
-    });
-  }catch(e){}
-
-  msg.textContent = "✅ Publicado no site + Facebook + Instagram!";
-  nome.value=''; descricao.value=''; preco.value=''; whatsapp.value=''; foto.value='';
+const msg = document.getElementById('msg');
+msg.textContent = "A publicar...";
+const dados = {nome: nome.value, descricao: descricao.value, preco: preco.value, whatsapp: whatsapp.value, foto: foto.value, tipo: tipo.value, validade: validade.value};
+try{ await fetch(API, {method:'POST', mode:'no-cors', body: JSON.stringify(dados)}); }catch(e){}
+try{
+await fetch(WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({caption: dados.nome + '\n\n' + dados.descricao + '\n\nPreço: ' + dados.preco + ' MT\nWhatsApp: ' + dados.whatsapp, photo: dados.foto})});
+}catch(e){}
+msg.textContent = "✅ Publicado no site + Facebook + Instagram!";
+nome.value=''; descricao.value=''; preco.value=''; whatsapp.value=''; foto.value='';
 }
 </script>
 </body>
