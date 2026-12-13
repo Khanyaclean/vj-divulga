@@ -47,14 +47,14 @@ body{background:#f2f2f2;padding-bottom:90px}
 </div>
 <div class="feed" id="feed"><p style="text-align:center;padding:20px">A carregar anúncios...</p></div>
 <script>
-const API = "https://script.google.com/macros/s/AKfycbwUtaxEGSMCaFoX06CYdy2N-KRbUtaxLWLNFKX_x4RTRS-SUn5kPGwrt-TLnvK-063K/exec";
+const API = "https://script.google.com/macros/s/AKfycbzXkz_E0P-yi3Oe288T6EsxOgNHVaCOJX93kFib1a5h7ocOVe42cfW0YOm9mNpYSaSP/exec";
 let TODOS = [];
 let catAtual = 'Todos';
 async function carregar(){
 try{
 let r = await fetch(API);
 let d = await r.json();
-TODOS = d.map(a=>({nome:a.nome, descricao:a.descricao, preco:a.preco, whatsapp:a.whatsapp, foto:a.foto, cat:a.tipo||'Todos'}));
+TODOS = d.map(a=>({nome:a.nome||a.Nome, descricao:a['descrição']||a.descricao||a.Descrição, preco:a['preço']||a.preco||a.Preço, whatsapp:a.whatsapp||a.WhatsApp, foto:a.foto||a.Foto, cat:a.tipo||a.Tipo||'Todos'}));
 mostrar();
 }catch(e){ document.getElementById('feed').innerHTML="<p style='text-align:center'>Erro a carregar. Atualiza a página.</p>"; }
 }
@@ -62,8 +62,8 @@ function mostrar(){
 let q = document.getElementById('pesquisa').value.toLowerCase();
 let h = '';
 TODOS.forEach(p=>{
-if((catAtual=='Todos'||p.cat==catAtual) && p.nome.toLowerCase().includes(q)){
-let wa = (p.whatsapp||'').replace(/[^0-9]/g,'').slice(-9);
+if((catAtual=='Todos'||p.cat==catAtual) && (p.nome||'').toLowerCase().includes(q)){
+let wa = (p.whatsapp||'').toString().replace(/[^0-9]/g,'').slice(-9);
 h += `<div class="card"><img src="${p.foto||'https://via.placeholder.com/400x300?text=VJ+Divulga'}" onerror="this.src='https://via.placeholder.com/400x300?text=VJ+Divulga'"><div class="info"><b>${p.nome}</b><br>${p.descricao}<br><span class="preco">${p.preco} MT</span><a class="btn" href="https://wa.me/258${wa}">WhatsApp</a></div></div>`;
 }});
 document.getElementById('feed').innerHTML = h || '<p style="text-align:center;padding:20px">Nenhum anúncio ainda. Sê o primeiro!</p>';
