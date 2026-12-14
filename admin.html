@@ -3,59 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Publicar - VJ Divulga</title>
+<title>V.J - Divulga | Painel</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-body{background:#f2f2f2;padding:16px}
-.box{background:#fff;max-width:520px;margin:0 auto;padding:20px;border-radius:16px}
-h2{text-align:center;margin-bottom:6px}
-.sub{text-align:center;font-size:13px;color:#666;margin-bottom:16px}
-label{font-size:13px;font-weight:bold}
-input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:10px}
-.pacotes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:6px 0 14px}
-.pacote{border:2px solid #eee;border-radius:12px;padding:10px;text-align:center;cursor:pointer}
-.pacote.sel{border-color:#25D366;background:#eafff0}
-.pacote b{font-size:14px}
-.pacote span{font-size:12px;color:#666;display:block;margin:4px 0}
-.pacote .preco{font-size:18px;font-weight:bold;color:#111}
-button{width:100%;background:#25D366;color:#fff;padding:14px;border:none;border-radius:10px;font-weight:bold;font-size:16px}
-a{display:block;text-align:center;margin-top:12px;color:#111}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f0f2f5;margin:0;padding:15px}
+h1{text-align:center;color:#1877F2}
+.card{background:white;border-radius:12px;padding:15px;max-width:500px;margin:0 auto 20px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+button{padding:11px 14px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px}
+.btn-add{width:100%;background:#00c853;color:white;padding:14px;font-size:16px}
+.btn-pub{background:#00c853;color:white;flex:1}
+.btn-edit{background:#ff9800;color:white;flex:1}
+.btn-del{background:#ff3b30;color:white;flex:1}
+.prod{background:white;border-radius:12px;overflow:hidden;max-width:500px;margin:0 auto 15px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.prod img{width:100%;height:280px;object-fit:cover}
+.prod-info{padding:14px}
+.prod-info h3{margin:0 0 5px}
+.price{color:#00a650;font-weight:bold;font-size:18px}
+.actions{display:flex;gap:8px;margin-top:10px}
+#preview{width:100%;height:200px;object-fit:cover;border-radius:8px;display:none;margin-top:8px}
+.small{font-size:12px;color:#666;text-align:center}
 </style>
 </head>
 <body>
-<div class="box">
-<h2>📣 Publicar Anúncio</h2>
-<p class="sub">Escolhe o teu pacote e aparece para milhares!</p>
-<label>Nome</label><input id="nome" placeholder="Ex: Carro à Venda">
-<label>Descrição</label><textarea id="descricao"></textarea>
-<label>Preço do Produto (MT)</label><input id="preco" type="number" placeholder="50000">
-<label>WhatsApp</label><input id="whatsapp" placeholder="840000000">
-<label>Link da Foto</label><input id="foto" placeholder="https://...">
-<label>Categoria</label>
-<select id="tipo"><option>Todos</option><option>Roupa</option><option>Calçado</option><option>Eletrónica</option><option>Comida</option></select>
-<label>Escolhe o Pacote</label>
-<div class="pacotes">
-<div class="pacote sel" onclick="selPac('200 MT - BÁSICO',this)">🌐<b>BÁSICO</b><span>Site</span><div class="preco">200 MT</div></div>
-<div class="pacote" onclick="selPac('350 MT - STANDARD',this)">📱<b>STANDARD</b><span>Site + FB + IG</span><div class="preco">350 MT</div></div>
-<div class="pacote" onclick="selPac('500 MT - PREMIUM',this)">👑<b>PREMIUM</b><span>Site + FB + IG + Destaque</span><div class="preco">500 MT</div></div>
+<h1>📢 V.J - Divulga</h1>
+<p class="small">1 clique = Website + Facebook + Instagram</p>
+
+<div class="card">
+<h3 id="formTitle">+ Novo Produto</h3>
+<input id="titulo" placeholder="Ex: Tenis Nike Air - Tamanho 42">
+<input id="preco" type="number" placeholder="Preço em MZN - Ex: 2500">
+<input id="foto" placeholder="Link da foto - Ex: https://...jpg">
+<input type="file" id="fileInput" accept="image/*">
+<img id="preview">
+<textarea id="desc" placeholder="Descrição (opcional)"></textarea>
+<button class="btn-add" onclick="salvarEpublicar()">🚀 GUARDAR E PUBLICAR NOS 3</button>
+<p class="small">Vai guardar no Website e publicar no FB + IG ao mesmo tempo.<br>Foto: faz upload no imgbb.com e cola o link.</p>
 </div>
-<button id="btnPub" onclick="publicar()">Publicar - 200 MT</button>
-<p id="msg" style="text-align:center;margin-top:10px"></p>
-<a href="https://vj-divulga.vercel.app">← Voltar ao site</a>
-</div>
+
+<div id="lista"></div>
+
 <script>
-const API = "https://script.google.com/macros/s/AKfycbzXkz_E0P-yi3Oe288T6EsxOgNHVaCOJX93kFib1a5h7ocOVe42cfW0YOm9mNpYSaSP/exec";
-const MAKE = "https://hook.eu1.make.com/siyp2ytdokvh7b2drxm9m8vtz6fy653z";
-let pacote = "200 MT - BÁSICO";
-function selPac(p,el){ pacote=p; document.querySelectorAll('.pacote').forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); document.getElementById('btnPub').innerText = "Publicar - " + p.split(' ')[0] + " MT"; }
-async function publicar(){
-let d = {nome:document.getElementById('nome').value, descricao:document.getElementById('descricao').value, preco:document.getElementById('preco').value, whatsapp:document.getElementById('whatsapp').value, foto:document.getElementById('foto').value, tipo:document.getElementById('tipo').value, pacote:pacote};
-if(!d.nome||!d.preco||!d.whatsapp){ document.getElementById('msg').innerText="Preenche Nome, Preço e WhatsApp"; return; }
-document.getElementById('msg').innerText="A publicar " + pacote + "...";
-await fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)});
-if(!pacote.includes('200')){ await fetch(MAKE,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}); }
-document.getElementById('msg').innerText="✅ Publicado com " + pacote + "!";
+let produtos = JSON.parse(localStorage.getItem('vj_produtos') || '[]');
+let editIndex = -1;
+const WEBHOOK = 'https://hook.eu1.make.com/siyp2ytdokvh7b2drxm9m8vtz6fy653z';
+
+document.getElementById('fileInput').addEventListener('change', function(e){
+  let f = e.target.files[0];
+  if(!f) return;
+  let r = new FileReader();
+  r.onload = function(ev){
+    document.getElementById('preview').src = ev.target.result;
+    document.getElementById('preview').style.display='block';
+    alert('Foto carregada para ver! Para publicar no FB/IG, cola também o LINK da foto (imgbb.com) no campo em cima.');
+  };
+  r.readAsDataURL(f);
+});
+
+function salvarEpublicar(){
+  let t = document.getElementById('titulo').value.trim();
+  let p = document.getElementById('preco').value.trim();
+  let f = document.getElementById('foto').value.trim();
+  let d = document.getElementById('desc').value.trim();
+  if(!t || !p){ alert('Preenche título e preço!'); return; }
+  if(!f){ alert('Coloca o link da foto!'); return; }
+  if(!f.startsWith('http')){ alert('A foto tem de ser um LINK (http...). Faz upload no imgbb.com'); return; }
+  let obj = {titulo:t, preco:p, foto:f, desc:d};
+  if(editIndex >= 0){ produtos[editIndex]=obj; editIndex=-1; document.getElementById('formTitle').innerText='+ Novo Produto'; }
+  else { produtos.unshift(obj); }
+  localStorage.setItem('vj_produtos', JSON.stringify(produtos));
+  // PUBLICAR AUTOMATICO NOS 3
+  let url = WEBHOOK + '?titulo=' + encodeURIComponent(t + ' - ' + p + ' MZN - ' + d) + '&preco=' + encodeURIComponent(p) + '&foto=' + encodeURIComponent(f);
+  window.open(url, '_blank');
+  document.getElementById('titulo').value=''; document.getElementById('preco').value=''; document.getElementById('foto').value=''; document.getElementById('desc').value='';
+  document.getElementById('preview').style.display='none';
+  render();
+  alert('Guardado no Website ✅ e a enviar para FB + IG... Verifica em 10 segundos!');
 }
+
+function render(){
+  let html='';
+  produtos.forEach((p,i)=>{
+    html += `<div class="prod">
+      <img src="${p.foto}">
+      <div class="prod-info">
+        <h3>${p.titulo}</h3>
+        <div class="price">${p.preco} MZN</div>
+        <p>${p.desc||''}</p>
+        <div class="actions">
+          <button class="btn-pub" onclick="publicar(${i})">🚀 Publicar de novo</button>
+          <button class="btn-edit" onclick="editar(${i})">✏️ Editar</button>
+          <button class="btn-del" onclick="apagar(${i})">🗑️ Apagar</button>
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('lista').innerHTML = html || '<p style="text-align:center;color:#666">Nenhum produto ainda. Adiciona o primeiro em cima!</p>';
+}
+
+function publicar(i){
+  let p = produtos[i];
+  let url = WEBHOOK + '?titulo=' + encodeURIComponent(p.titulo + ' - ' + p.preco + ' MZN - ' + (p.desc||'')) + '&preco=' + encodeURIComponent(p.preco) + '&foto=' + encodeURIComponent(p.foto);
+  window.open(url, '_blank');
+  alert('A enviar para FB + IG... ✅');
+}
+function editar(i){
+  let p = produtos[i];
+  document.getElementById('titulo').value=p.titulo;
+  document.getElementById('preco').value=p.preco;
+  document.getElementById('foto').value=p.foto;
+  document.getElementById('desc').value=p.desc||'';
+  editIndex=i;
+  document.getElementById('formTitle').innerText='✏️ A Editar: '+p.titulo;
+  window.scrollTo(0,0);
+}
+function apagar(i){
+  if(!confirm('Apagar "'+produtos[i].titulo+'"?')) return;
+  produtos.splice(i,1);
+  localStorage.setItem('vj_produtos', JSON.stringify(produtos));
+  render();
+}
+render();
 </script>
 </body>
 </html>
