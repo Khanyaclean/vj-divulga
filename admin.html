@@ -13,8 +13,8 @@ body{font-family:Arial;background:#0f0f0f;color:white;margin:0}
 .card{background:#1a1a1a;border-radius:16px;padding:16px;margin-bottom:14px}
 .card h2{margin:0 0 8px;font-size:18px;color:#FFD700}
 .tipo{display:flex;gap:8px}
-.tipo div{flex:1;background:#222;border:2px solid #333;border-radius:12px;padding:14px;text-align:center;cursor:pointer;font-weight:bold}
-.tipo div.ativo{border-color:#FFD700;background:#2a2300}
+.tipo button{flex:1;background:#222;color:white;border:2px solid #333;border-radius:12px;padding:14px;font-weight:bold;font-size:16px}
+.tipo button.ativo{border-color:#FFD700;background:#2a2300}
 .pacotes{display:flex;gap:8px}
 .pacote{flex:1;background:#222;border:2px solid #333;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer}
 .pacote.ativo{border-color:#FFD700;background:#2a2300}
@@ -46,17 +46,17 @@ Pagamento: M-Pesa | e-Mola | mKesh</p>
 <div class="card">
 <h2>1. O que queres vender?</h2>
 <div class="tipo">
-<div id="btnDiv" class="ativo" onclick="modo('divulgacao')">📢 DIVULGAÇÃO</div>
-<div id="btnEbook" onclick="modo('ebook')">📚 E-BOOK</div>
+<button type="button" id="btnDiv" class="ativo" onclick="modo('divulgacao')">📢 DIVULGAÇÃO</button>
+<button type="button" id="btnEbook" onclick="modo('ebook')">📚 E-BOOK</button>
 </div>
 </div>
 
 <div class="card" id="cardPacotes">
 <h2>2. Escolhe o Pacote</h2>
 <div class="pacotes">
-<div class="pacote" onclick="escolher(this,'Simples - Divulgacao','150','Divulgacao VJ Divulga - Simples. Status + Grupos + Facebook + Instagram.')"><b>Simples</b><br><small>150 MT</small></div>
-<div class="pacote" onclick="escolher(this,'Destaque - Divulgacao','300','Divulgacao VJ Divulga - Destaque. Mais alcance, mais dias.')"><b>Destaque</b><br><small>300 MT</small></div>
-<div class="pacote" onclick="escolher(this,'Premium - Divulgacao','500','Divulgacao VJ Divulga - Premium. Maximo alcance + Site.')"><b>Premium</b><br><small>500 MT</small></div>
+<button type="button" class="pacote" onclick="escolher(this,'Simples - Divulgacao','150','Divulgacao VJ Divulga - Simples. Status + Grupos + Facebook + Instagram.')"><b>Simples</b><br><small>150 MT</small></button>
+<button type="button" class="pacote" onclick="escolher(this,'Destaque - Divulgacao','300','Divulgacao VJ Divulga - Destaque. Mais alcance, mais dias.')"><b>Destaque</b><br><small>300 MT</small></button>
+<button type="button" class="pacote" onclick="escolher(this,'Premium - Divulgacao','500','Divulgacao VJ Divulga - Premium. Maximo alcance + Site.')"><b>Premium</b><br><small>500 MT</small></button>
 </div>
 </div>
 
@@ -66,11 +66,11 @@ Pagamento: M-Pesa | e-Mola | mKesh</p>
 <input id="preco" placeholder="Preco - ex: 150">
 <input id="telefone" placeholder="Numero de telefone / WhatsApp - ex: 879143639">
 <textarea id="descricao" rows="3" placeholder="Descricao"></textarea>
-<button class="btn-foto" onclick="document.getElementById('ficheiro').click()">📸 ESCOLHER FOTO DA GALERIA</button>
+<button type="button" class="btn-foto" onclick="document.getElementById('ficheiro').click()">📸 ESCOLHER FOTO DA GALERIA</button>
 <input type="file" id="ficheiro" accept="image/*" style="display:none">
 <img id="preview">
 <input id="foto" placeholder="Ou cola link da foto">
-<button class="btn-pub" onclick="publicar()">🚀 PUBLICAR NO IG + FB</button>
+<button type="button" class="btn-pub" onclick="publicar()">🚀 PUBLICAR NO IG + FB</button>
 <p id="msg"></p>
 </div>
 </div>
@@ -78,16 +78,18 @@ Pagamento: M-Pesa | e-Mola | mKesh</p>
 <script>
 var fotoLink='';
 function modo(t){
-  document.getElementById('btnDiv').classList.remove('ativo');
-  document.getElementById('btnEbook').classList.remove('ativo');
+  var b1=document.getElementById('btnDiv');
+  var b2=document.getElementById('btnEbook');
+  b1.classList.remove('ativo');
+  b2.classList.remove('ativo');
   if(t=='ebook'){
-    document.getElementById('btnEbook').classList.add('ativo');
+    b2.classList.add('ativo');
     document.getElementById('cardPacotes').style.display='none';
     document.getElementById('titulo').value='E-book Cao Saudavel';
     document.getElementById('preco').value='500';
     document.getElementById('descricao').value='E-book Cao Saudavel - Aprende a cuidar do teu cao. 500 MT. Pagamento: M-Pesa / e-Mola / mKesh. Pede no WhatsApp.';
   } else {
-    document.getElementById('btnDiv').classList.add('ativo');
+    b1.classList.add('ativo');
     document.getElementById('cardPacotes').style.display='block';
     document.getElementById('titulo').value='';
     document.getElementById('preco').value='';
@@ -95,5 +97,35 @@ function modo(t){
   }
 }
 function escolher(el,t,p,d){
-  document.querySelectorAll('.pacote').forEach(x=>x.classList.remove('ativo'));
-  el.class
+  var todos=document.querySelectorAll('.pacote');
+  for(var i=0;i<todos.length;i++){todos[i].classList.remove('ativo');}
+  el.classList.add('ativo');
+  document.getElementById('titulo').value=t;
+  document.getElementById('preco').value=p;
+  document.getElementById('descricao').value=d;
+}
+document.getElementById('ficheiro').addEventListener('change',function(e){
+  var file=e.target.files[0]; if(!file) return;
+  document.getElementById('msg').innerText='A enviar foto... espera...';
+  document.getElementById('preview').src=URL.createObjectURL(file);
+  document.getElementById('preview').style.display='block';
+  var form=new FormData(); form.append('reqtype','fileupload'); form.append('fileToUpload',file);
+  fetch('https://catbox.moe/user/api.php',{method:'POST',body:form}).then(function(r){return r.text();}).then(function(link){
+    fotoLink=link.trim(); document.getElementById('foto').value=fotoLink;
+    document.getElementById('msg').innerText='Foto pronta! Agora clica PUBLICAR.';
+  }).catch(function(){document.getElementById('msg').innerText='Falhou. Usa postimages.org e cola o link.';});
+});
+function publicar(){
+  var titulo=document.getElementById('titulo').value;
+  var preco=document.getElementById('preco').value;
+  var telefone=document.getElementById('telefone').value;
+  var descricao=document.getElementById('descricao').value;
+  if(telefone) descricao = descricao + ' | WhatsApp / Telefone: ' + telefone;
+  var foto=document.getElementById('foto').value||fotoLink;
+  var url='https://hook.eu1.make.com/q15yme7dchti6zp061cho7tiwxookq9u?titulo='+encodeURIComponent(titulo)+'&preco='+encodeURIComponent(preco)+'&descricao='+encodeURIComponent(descricao)+'&foto='+encodeURIComponent(foto);
+  window.open(url,'_blank');
+  document.getElementById('msg').innerText='Enviado para o Make! Vai ver o Facebook + Instagram em 1 minuto.';
+}
+</script>
+</body>
+</html>
