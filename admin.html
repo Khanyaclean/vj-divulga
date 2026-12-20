@@ -96,32 +96,4 @@ function modo(t){
 }
 function escolher(el,t,p,d){
   document.querySelectorAll('.pacote').forEach(x=>x.classList.remove('ativo'));
-  el.classList.add('ativo');
-  document.getElementById('titulo').value=t;
-  document.getElementById('preco').value=p;
-  document.getElementById('descricao').value=d;
-}
-document.getElementById('ficheiro').addEventListener('change',function(e){
-  var file=e.target.files[0]; if(!file) return;
-  document.getElementById('msg').innerText='A enviar foto... espera...';
-  document.getElementById('preview').src=URL.createObjectURL(file);
-  document.getElementById('preview').style.display='block';
-  var form=new FormData(); form.append('reqtype','fileupload'); form.append('fileToUpload',file);
-  fetch('https://catbox.moe/user/api.php',{method:'POST',body:form}).then(r=>r.text()).then(link=>{
-    fotoLink=link.trim(); document.getElementById('foto').value=fotoLink;
-    document.getElementById('msg').innerText='Foto pronta! Agora clica PUBLICAR.';
-  }).catch(()=>{document.getElementById('msg').innerText='Falhou. Usa postimages.org e cola o link.';});
-});
-function publicar(){
-  var titulo=document.getElementById('titulo').value;
-  var preco=document.getElementById('preco').value;
-  var telefone=document.getElementById('telefone').value;
-  var descricao=document.getElementById('descricao').value;
-  if(telefone) descricao = descricao + ' | WhatsApp / Telefone: ' + telefone;
-  var foto=document.getElementById('foto').value||fotoLink;
-  var url='https://hook.eu1.make.com/q15yme7dchti6zp061cho7tiwxookq9u?titulo='+encodeURIComponent(titulo)+'&preco='+encodeURIComponent(preco)+'&descricao='+encodeURIComponent(descricao)+'&foto='+encodeURIComponent(foto);
-  fetch(url).then(()=>{document.getElementById('msg').innerText='Publicado! Vai ver o Facebook + Instagram.';}).catch(()=>{document.getElementById('msg').innerText='Enviado! Vai ver o Facebook + Instagram.';});
-}
-</script>
-</body>
-</html>
+  el.class
