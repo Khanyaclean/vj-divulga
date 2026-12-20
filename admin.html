@@ -6,64 +6,66 @@
 <title>VJ DIVULGA - Office</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial;background:#0f0f0f;color:white;margin:0;padding:0}
+body{font-family:Arial;background:#0f0f0f;color:white;margin:0}
 .top{background:linear-gradient(135deg,#FFD700,#FF6B00);color:black;padding:22px 16px;text-align:center}
 .top h1{margin:0;font-size:28px}
-.top p{margin:5px 0 0;font-size:14px}
 .wrap{padding:16px;max-width:480px;margin:auto}
 .card{background:#1a1a1a;border-radius:16px;padding:16px;margin-bottom:14px}
 .card h2{margin:0 0 8px;font-size:18px;color:#FFD700}
+.tipo{display:flex;gap:8px}
+.tipo div{flex:1;background:#222;border:2px solid #333;border-radius:12px;padding:14px;text-align:center;cursor:pointer;font-weight:bold}
+.tipo div.ativo{border-color:#FFD700;background:#2a2300}
 .pacotes{display:flex;gap:8px}
 .pacote{flex:1;background:#222;border:2px solid #333;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer}
 .pacote.ativo{border-color:#FFD700;background:#2a2300}
-.pacote b{display:block;font-size:16px}
-.pacote span{font-size:13px;color:#ccc}
+.pacote b{display:block}
 .pacote small{color:#FFD700;font-weight:bold}
-input,textarea,select{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:none;font-size:16px;background:#222;color:white}
+input,textarea{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:none;font-size:16px;background:#222;color:white}
 button{width:100%;padding:16px;border:none;border-radius:12px;font-weight:bold;font-size:18px;cursor:pointer}
 .btn-pub{background:#FFD700;color:black;margin-top:10px}
 .btn-foto{background:#25D366;color:white}
 #msg{text-align:center;color:#25D366;margin-top:12px}
 #preview{width:100%;border-radius:12px;display:none;margin-top:10px}
-.publi{background:linear-gradient(135deg,#1a1a1a,#2a1a00);border:1px solid #FFD700}
 .publi p{font-size:14px;line-height:1.6;color:#ddd}
 </style>
 </head>
 <body>
-<div class="top">
-<h1>VJ DIVULGA 🔥</h1>
-<p>O teu Office - Publica em 30 segundos</p>
-</div>
-
+<div class="top"><h1>VJ DIVULGA 🔥</h1><p>O teu Office - Publica em 30 segundos</p></div>
 <div class="wrap">
 
 <div class="card publi">
 <h2>📢 PUBLICIDADE NO IG + FB</h2>
 <p><b>A tua marca a circular em Matola & Maputo!</b><br>
 ✅ Status + Grupos + Facebook + Instagram<br>
-✅ Site com o teu anúncio publicado<br>
 ✅ Cliente fala contigo direto no WhatsApp<br><br>
-<b>Pacotes:</b><br>
-⭐ Simples - 150 MT<br>
-🔥 Destaque - 300 MT<br>
-👑 Premium - 500 MT<br><br>
+<b>Pacotes:</b> Simples 150 MT | Destaque 300 MT | Premium 500 MT<br>
+<b>E-book Cão Saudável:</b> 500 MT<br>
 Pagamento: M-Pesa | e-Mola | mKesh</p>
 </div>
 
 <div class="card">
-<h2>1. Escolhe o Pacote</h2>
+<h2>1. O que queres vender?</h2>
+<div class="tipo">
+<div id="btnDiv" class="ativo" onclick="modo('divulgacao')">📢 DIVULGAÇÃO</div>
+<div id="btnEbook" onclick="modo('ebook')">📚 E-BOOK</div>
+</div>
+</div>
+
+<div class="card" id="cardPacotes">
+<h2>2. Escolhe o Pacote</h2>
 <div class="pacotes">
-<div class="pacote" onclick="escolher(this,'Simples - Divulgacao','150','Divulgacao VJ Divulga - Simples. Status + Grupos + Facebook + Instagram. Pagamento: M-Pesa / e-Mola / mKesh. Manda QUERO no WhatsApp 879 143 639')"><b>Simples</b><span>IG + FB</span><br><small>150 MT</small></div>
-<div class="pacote" onclick="escolher(this,'Destaque - Divulgacao','300','Divulgacao VJ Divulga - Destaque. Mais alcance, mais dias, Status + Grupos + Facebook + Instagram. Pagamento: M-Pesa / e-Mola / mKesh. WhatsApp 879 143 639')"><b>Destaque</b><span>Mais alcance</span><br><small>300 MT</small></div>
-<div class="pacote" onclick="escolher(this,'Premium - Divulgacao','500','Divulgacao VJ Divulga - Premium. Maximo alcance, Status + Grupos + Facebook + Instagram + Site. Pagamento: M-Pesa / e-Mola / mKesh. WhatsApp 879 143 639')"><b>Premium</b><span>Maximo</span><br><small>500 MT</small></div>
+<div class="pacote" onclick="escolher(this,'Simples - Divulgacao','150','Divulgacao VJ Divulga - Simples. Status + Grupos + Facebook + Instagram.')"><b>Simples</b><br><small>150 MT</small></div>
+<div class="pacote" onclick="escolher(this,'Destaque - Divulgacao','300','Divulgacao VJ Divulga - Destaque. Mais alcance, mais dias.')"><b>Destaque</b><br><small>300 MT</small></div>
+<div class="pacote" onclick="escolher(this,'Premium - Divulgacao','500','Divulgacao VJ Divulga - Premium. Maximo alcance + Site.')"><b>Premium</b><br><small>500 MT</small></div>
 </div>
 </div>
 
 <div class="card">
-<h2>2. Dados do Anuncio</h2>
-<input id="titulo" placeholder="Titulo - ex: Loja da Maria">
+<h2>3. Dados do Anuncio</h2>
+<input id="titulo" placeholder="Titulo">
 <input id="preco" placeholder="Preco - ex: 150">
-<textarea id="descricao" rows="3" placeholder="Descricao do negocio / servico"></textarea>
+<input id="telefone" placeholder="Numero de telefone / WhatsApp - ex: 879143639">
+<textarea id="descricao" rows="3" placeholder="Descricao"></textarea>
 <button class="btn-foto" onclick="document.getElementById('ficheiro').click()">📸 ESCOLHER FOTO DA GALERIA</button>
 <input type="file" id="ficheiro" accept="image/*" style="display:none">
 <img id="preview">
@@ -71,11 +73,27 @@ Pagamento: M-Pesa | e-Mola | mKesh</p>
 <button class="btn-pub" onclick="publicar()">🚀 PUBLICAR NO IG + FB</button>
 <p id="msg"></p>
 </div>
-
 </div>
 
 <script>
 var fotoLink='';
+function modo(t){
+  document.getElementById('btnDiv').classList.remove('ativo');
+  document.getElementById('btnEbook').classList.remove('ativo');
+  if(t=='ebook'){
+    document.getElementById('btnEbook').classList.add('ativo');
+    document.getElementById('cardPacotes').style.display='none';
+    document.getElementById('titulo').value='E-book Cao Saudavel';
+    document.getElementById('preco').value='500';
+    document.getElementById('descricao').value='E-book Cao Saudavel - Aprende a cuidar do teu cao. 500 MT. Pagamento: M-Pesa / e-Mola / mKesh. Pede no WhatsApp.';
+  } else {
+    document.getElementById('btnDiv').classList.add('ativo');
+    document.getElementById('cardPacotes').style.display='block';
+    document.getElementById('titulo').value='';
+    document.getElementById('preco').value='';
+    document.getElementById('descricao').value='';
+  }
+}
 function escolher(el,t,p,d){
   document.querySelectorAll('.pacote').forEach(x=>x.classList.remove('ativo'));
   el.classList.add('ativo');
@@ -97,7 +115,9 @@ document.getElementById('ficheiro').addEventListener('change',function(e){
 function publicar(){
   var titulo=document.getElementById('titulo').value;
   var preco=document.getElementById('preco').value;
+  var telefone=document.getElementById('telefone').value;
   var descricao=document.getElementById('descricao').value;
+  if(telefone) descricao = descricao + ' | WhatsApp / Telefone: ' + telefone;
   var foto=document.getElementById('foto').value||fotoLink;
   var url='https://hook.eu1.make.com/q15yme7dchti6zp061cho7tiwxookq9u?titulo='+encodeURIComponent(titulo)+'&preco='+encodeURIComponent(preco)+'&descricao='+encodeURIComponent(descricao)+'&foto='+encodeURIComponent(foto);
   fetch(url).then(()=>{document.getElementById('msg').innerText='Publicado! Vai ver o Facebook + Instagram.';}).catch(()=>{document.getElementById('msg').innerText='Enviado! Vai ver o Facebook + Instagram.';});
