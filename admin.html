@@ -25,7 +25,7 @@ button{width:100%;padding:16px;border:none;border-radius:12px;font-weight:bold;f
 .btn-pub{background:#FFD700;color:black;margin-top:10px}
 .btn-foto{background:#25D366;color:white}
 .btn-video{background:#E1306C;color:white}
-#msg{text-align:center;color:#25D366;margin-top:12px}
+#msg{text-align:center;color:#25D366;margin-top:12px;word-break:break-all}
 #preview,#previewVideo{width:100%;border-radius:12px;display:none;margin-top:10px}
 .publi p{font-size:14px;line-height:1.6;color:#ddd}
 </style>
@@ -113,7 +113,31 @@ function escolher(el,t,p,d){
   document.getElementById('preco').value=p;
   document.getElementById('descricao').value=d;
 }
-function enviarFicheiro(file, isVideo){
+async function tentarEnviar(file){
+  // 1) Litterbox 72h
+  try{
+    var f1=new FormData(); f1.append('reqtype','fileupload'); f1.append('time','72h'); f1.append('fileToUpload',file);
+    var r1=await fetch('https://litterbox.catbox.moe/resources/internals/api.php',{method:'POST',body:f1});
+    var t1=(await r1.text()).trim();
+    if(t1.indexOf('http')==0) return t1;
+  }catch(e){}
+  // 2) Catbox
+  try{
+    var f2=new FormData(); f2.append('reqtype','fileupload'); f2.append('fileToUpload',file);
+    var r2=await fetch('https://catbox.moe/user/api.php',{method:'POST',body:f2});
+    var t2=(await r2.text()).trim();
+    if(t2.indexOf('http')==0) return t2;
+  }catch(e){}
+  // 3) Uguu
+  try{
+    var f3=new FormData(); f3.append('files[]',file);
+    var r3=await fetch('https://uguu.se/upload?output=json',{method:'POST',body:f3});
+    var j3=await r3.json();
+    if(j3.files && j3.files[0] && j3.files[0].url) return j3.files[0].url;
+  }catch(e){}
+  return '';
+}
+async function enviarFicheiro(file, isVideo){
   document.getElementById('msg').innerText='A enviar... espera, video demora mais...';
   if(isVideo){
     document.getElementById('previewVideo').src=URL.createObjectURL(file);
@@ -122,13 +146,11 @@ function enviarFicheiro(file, isVideo){
     document.getElementById('preview').src=URL.createObjectURL(file);
     document.getElementById('preview').style.display='block';
   }
-  var form=new FormData(); form.append('reqtype','fileupload'); form.append('fileToUpload',file);
-  fetch('https://catbox.moe/user/api.php',{method:'POST',body:form}).then(function(r){return r.text();}).then(function(link){
-    link=link.trim();
-    if(isVideo){ videoLink=link; document.getElementById('video').value=link; tipoMidia('video'); }
-    else { fotoLink=link; document.getElementById('foto').value=link; }
-    document.getElementById('msg').innerText='Pronto! Agora clica PUBLICAR.';
-  }).catch(function(){document.getElementById('msg').innerText='Falhou. Tenta outra vez.';});
+  var link=await tentarEnviar(file);
+  if(!link){ document.getElementById('msg').innerText='Falhou nos 3 servidores. Verifica internet e tenta outra vez.'; return; }
+  if(isVideo){ videoLink=link; document.getElementById('video').value=link; tipoMidia('video'); }
+  else { fotoLink=link; document.getElementById('foto').value=link; }
+  document.getElementById('msg').innerText='Pronto! Agora clica PUBLICAR. '+link;
 }
 document.getElementById('ficheiro').addEventListener('change',function(e){ if(e.target.files[0]) enviarFicheiro(e.target.files[0], false); });
 document.getElementById('ficheiroVideo').addEventListener('change',function(e){ if(e.target.files[0]) enviarFicheiro(e.target.files[0], true); });
@@ -140,6 +162,8 @@ function publicar(){
   if(telefone) descricao = descricao + ' Telefone: ' + telefone;
   var foto=document.getElementById('foto').value||fotoLink;
   var video=document.getElementById('video').value||videoLink;
+  if(tipo=='video' && !video){ alert('Video ainda nao carregou. Espera dizer Pronto!'); return; }
+  if(tipo=='foto' && !foto){ alert('Foto ainda nao carregou. Espera dizer Pronto!'); return; }
   var base = (tipo=='video') ? 'https://hook.eu1.make.com/7rxvsabe6ktul2n9g4ufadvmreyip8bm' : 'https://hook.eu1.make.com/q15yme7dchti6zp061cho7tiwxookq9u';
   var url=base+'?titulo='+encodeURIComponent(titulo)+'&preco='+encodeURIComponent(preco)+'&descricao='+encodeURIComponent(descricao)+'&foto='+encodeURIComponent(foto)+'&video='+encodeURIComponent(video)+'&tipo='+encodeURIComponent(tipo);
   window.open(url,'_blank');
