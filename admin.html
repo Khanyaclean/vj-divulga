@@ -3,172 +3,222 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VJ DIVULGA - Office</title>
+<title>VJ DIVULGA 🔥 Office</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial;background:#0f0f0f;color:white;margin:0}
-.top{background:linear-gradient(135deg,#FFD700,#FF6B00);color:black;padding:22px 16px;text-align:center}
-.top h1{margin:0;font-size:28px}
-.wrap{padding:16px;max-width:480px;margin:auto}
-.card{background:#1a1a1a;border-radius:16px;padding:16px;margin-bottom:14px}
-.card h2{margin:0 0 8px;font-size:18px;color:#FFD700}
-.tipo{display:flex;gap:8px}
-.tipo button{flex:1;background:#222;color:white;border:2px solid #333;border-radius:12px;padding:14px;font-weight:bold;font-size:16px}
-.tipo button.ativo{border-color:#FFD700;background:#2a2300}
-.pacotes{display:flex;gap:8px}
-.pacote{flex:1;background:#222;border:2px solid #333;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer}
-.pacote.ativo{border-color:#FFD700;background:#2a2300}
-.pacote b{display:block}
-.pacote small{color:#FFD700;font-weight:bold}
-input,textarea{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:none;font-size:16px;background:#222;color:white}
-button{width:100%;padding:16px;border:none;border-radius:12px;font-weight:bold;font-size:18px;cursor:pointer}
-.btn-pub{background:#FFD700;color:black;margin-top:10px}
-.btn-foto{background:#25D366;color:white}
-.btn-video{background:#E1306C;color:white}
-#msg{text-align:center;color:#25D366;margin-top:12px;word-break:break-all}
-#preview,#previewVideo{width:100%;border-radius:12px;display:none;margin-top:10px}
-.publi p{font-size:14px;line-height:1.6;color:#ddd}
+body{font-family:Arial;background:#080808;color:white;margin:0;padding-bottom:95px}
+.top{background:linear-gradient(135deg,#FFD700,#FF6B00,#E1306C);background-size:200% 200%;animation:brilho 4s infinite;color:white;padding:28px 16px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 10px 30px rgba(255,107,0,.4)}
+@keyframes brilho{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.top h1{margin:0;font-size:34px;text-shadow:2px 2px 0 #000;letter-spacing:1px}
+.top p{margin:6px 0 0;font-weight:bold}
+.badge{display:inline-block;background:#000;color:#FFD700;padding:6px 14px;border-radius:20px;font-size:13px;margin-top:10px;font-weight:bold}
+.wrap{padding:16px;max-width:500px;margin:auto}
+.card{background:linear-gradient(145deg,#1c1c1c,#121212);border:1px solid #2c2c2c;border-radius:20px;padding:18px;margin-bottom:15px;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.card h2{margin:0 0 12px;font-size:18px;color:#FFD700}
+.tipo{display:flex;gap:8px;flex-wrap:wrap}
+.tipo button{flex:1;background:#222;color:white;border:2px solid #333;border-radius:14px;padding:15px 5px;font-weight:bold;font-size:15px;transition:.2s}
+.tipo button.ativo{border-color:#FFD700;background:linear-gradient(135deg,#3a2d00,#222);transform:scale(1.04);box-shadow:0 0 15px rgba(255,215,0,.5)}
+.pacotes{display:flex;gap:9px}
+.pacote{flex:1;position:relative;background:#222;border:2px solid #333;border-radius:16px;padding:18px 5px 13px;text-align:center;cursor:pointer;color:white;transition:.2s}
+.pacote.ativo{border-color:#FFD700;background:linear-gradient(160deg,#3a2d00,#1a1a1a);transform:translateY(-4px) scale(1.03);box-shadow:0 10px 20px rgba(255,215,0,.35)}
+.pacote .preco{color:#FFD700;font-size:20px;font-weight:bold;display:block;margin:5px 0}
+.pacote small{color:#bbb}
+.selo{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#E1306C;color:white;font-size:10px;font-weight:bold;padding:4px 9px;border-radius:20px;white-space:nowrap}
+input,textarea{width:100%;padding:14px;margin:7px 0;border-radius:13px;border:2px solid #2c2c2c;font-size:16px;background:#0f0f0f;color:white;outline:none}
+input:focus,textarea:focus{border-color:#FFD700}
+button{cursor:pointer}
+.btn-foto,.btn-video{width:100%;padding:16px;border:none;border-radius:14px;font-weight:bold;font-size:16px;color:white;margin:6px 0}
+.btn-foto{background:linear-gradient(135deg,#25D366,#128C7E)}
+.btn-video{background:linear-gradient(135deg,#E1306C,#833AB4,#405DE6)}
+#msg{text-align:center;color:#25D366;margin-top:12px;word-break:break-all;font-weight:bold}
+#preview,#previewVideo{width:100%;border-radius:16px;display:none;margin-top:10px;border:2px solid #FFD700}
+.publi p{font-size:14px;line-height:1.7;color:#ddd;margin:0}
+#legenda{background:#000;border:1px dashed #FFD700;border-radius:14px;padding:14px;font-size:14px;line-height:1.6;color:#eee;white-space:pre-line;word-break:break-word}
+.barra{position:fixed;left:0;right:0;bottom:0;background:rgba(8,8,8,.95);padding:12px 16px;border-top:1px solid #333}
+.btn-pub{width:100%;max-width:468px;display:block;margin:auto;padding:18px;border:none;border-radius:16px;font-weight:bold;font-size:19px;background:linear-gradient(135deg,#FFD700,#FF6B00);color:black;box-shadow:0 8px 25px rgba(255,140,0,.55);animation:pulso 1.6s infinite}
+@keyframes pulso{0%{transform:scale(1)}50%{transform:scale(1.025)}100%{transform:scale(1)}}
+.rodape{text-align:center;color:#777;font-size:13px;padding:8px}
 </style>
 </head>
 <body>
-<div class="top"><h1>VJ DIVULGA 🔥</h1><p>O teu Office - Foto + Video</p></div>
+<div class="top">
+<h1>VJ DIVULGA 🔥</h1>
+<p>📍 Matola • Maputo • Moçambique 🇲🇿</p>
+<span class="badge">📱 FB + IG + STATUS + GRUPOS</span>
+</div>
+
 <div class="wrap">
 <div class="card publi">
-<h2>📢 PUBLICIDADE NO IG + FB</h2>
-<p><b>Pacotes:</b> Simples 150 MT | Destaque 300 MT | Premium 500 MT<br>
-<b>E-book Cão Saudável:</b> 500 MT<br>
-Pagamento: M-Pesa | e-Mola | mKesh</p>
+<h2>📢 A TUA MARCA A CIRCULAR!</h2>
+<p>💰 <b>Simples 150 MT</b> • <b>Destaque 300 MT</b> • <b>Premium 500 MT</b><br>
+📚 <b>E-book Cão Saudável:</b> 500 MT<br>
+💳 Pagamento: <b>M-Pesa | e-Mola | mKesh</b><br>
+📲 WhatsApp: <b>879143639</b></p>
 </div>
+
 <div class="card">
-<h2>1. O que queres vender?</h2>
+<h2>1️⃣ O que queres vender?</h2>
 <div class="tipo">
 <button type="button" id="btnDiv" class="ativo" onclick="modo('divulgacao')">📢 DIVULGAÇÃO</button>
 <button type="button" id="btnEbook" onclick="modo('ebook')">📚 E-BOOK</button>
 </div>
 </div>
+
 <div class="card" id="cardPacotes">
-<h2>2. Escolhe o Pacote</h2>
+<h2>2️⃣ Escolhe o Pacote 💎</h2>
 <div class="pacotes">
-<button type="button" class="pacote" onclick="escolher(this,'Simples - Divulgacao','150','Status + Grupos + Facebook + Instagram. A tua marca a circular!')"><b>Simples</b><br><small>150 MT</small></button>
-<button type="button" class="pacote" onclick="escolher(this,'Destaque - Divulgacao','300','Mais alcance, mais dias. Status + Grupos + Facebook + Instagram.')"><b>Destaque</b><br><small>300 MT</small></button>
-<button type="button" class="pacote" onclick="escolher(this,'Premium - Divulgacao','500','Maximo alcance + Site. Status + Grupos + Facebook + Instagram.')"><b>Premium</b><br><small>500 MT</small></button>
+<button type="button" class="pacote" onclick="escolher(this,'Simples - Divulgacao','150','Status + Grupos + Facebook + Instagram. A tua marca a circular!','1 dia')">⚡<b>Simples</b><span class="preco">150 MT</span><small>⏰ 1 dia</small></button>
+<button type="button" class="pacote" onclick="escolher(this,'Destaque - Divulgacao','300','Mais alcance, mais dias. Status + Grupos + Facebook + Instagram.','3 dias')"><span class="selo">🔥 MAIS VENDIDO</span>🚀<b>Destaque</b><span class="preco">300 MT</span><small>⏰ 3 dias</small></button>
+<button type="button" class="pacote" onclick="escolher(this,'Premium - Divulgacao','500','Maximo alcance + Site. Status + Grupos + Facebook + Instagram.','7 dias')">👑<b>Premium</b><span class="preco">500 MT</span><small>⏰ 7 dias</small></button>
 </div>
 </div>
+
 <div class="card">
-<h2>3. Foto ou Video?</h2>
+<h2>3️⃣ Validade da Divulgação ⏰</h2>
+<div class="tipo" id="validadeBtns">
+<button type="button" onclick="validade(this,'1 dia')">1 DIA</button>
+<button type="button" onclick="validade(this,'3 dias')">3 DIAS</button>
+<button type="button" onclick="validade(this,'7 dias')">7 DIAS</button>
+<button type="button" onclick="validade(this,'15 dias')">15 DIAS</button>
+<button type="button" onclick="validade(this,'30 dias')">30 DIAS</button>
+</div>
+<p id="validadeTxt" style="color:#FFD700;text-align:center;font-weight:bold"></p>
+</div>
+
+<div class="card">
+<h2>4️⃣ Foto ou Vídeo? 🎬</h2>
 <div class="tipo">
 <button type="button" id="btnFoto" class="ativo" onclick="tipoMidia('foto')">📸 FOTO</button>
-<button type="button" id="btnVideo" onclick="tipoMidia('video')">🎬 VIDEO</button>
+<button type="button" id="btnVideo" onclick="tipoMidia('video')">🎬 VÍDEO / REEL</button>
 </div>
 </div>
+
 <div class="card">
-<h2>4. Dados do Anuncio</h2>
-<input id="titulo" placeholder="Titulo - ex: Loja da Maria">
-<input id="preco" placeholder="Preco - ex: 150">
-<input id="telefone" placeholder="Numero de telefone / WhatsApp - ex: 879143639">
-<textarea id="descricao" rows="3" placeholder="Descricao"></textarea>
+<h2>5️⃣ Dados do Anúncio ✍️</h2>
+<input id="titulo" placeholder="🏷️ Título - ex: Loja da Maria" oninput="atualizar()">
+<input id="preco" placeholder="💰 Preço - ex: 150" oninput="atualizar()">
+<input id="telefone" placeholder="📲 Telefone / WhatsApp - ex: 879143639" oninput="atualizar()">
+<textarea id="descricao" rows="3" placeholder="📝 Descrição do anúncio..." oninput="atualizar()"></textarea>
 <button type="button" class="btn-foto" onclick="document.getElementById('ficheiro').click()">📸 ESCOLHER FOTO DA GALERIA</button>
-<button type="button" class="btn-video" onclick="document.getElementById('ficheiroVideo').click()">🎬 ESCOLHER VIDEO DA GALERIA</button>
+<button type="button" class="btn-video" onclick="document.getElementById('ficheiroVideo').click()">🎬 ESCOLHER VÍDEO DA GALERIA</button>
 <input type="file" id="ficheiro" accept="image/*" style="display:none">
 <input type="file" id="ficheiroVideo" accept="video/*" style="display:none">
 <img id="preview">
 <video id="previewVideo" controls></video>
-<input id="foto" placeholder="Ou cola link da foto">
-<input id="video" placeholder="Ou cola link do video">
-<button type="button" class="btn-pub" onclick="publicar()">🚀 PUBLICAR NO IG + FB</button>
+<input id="foto" placeholder="🔗 Ou cola link da foto">
+<input id="video" placeholder="🔗 Ou cola link do vídeo">
 <p id="msg"></p>
 </div>
+
+<div class="card">
+<h2>👀 Como vai sair no FB + IG</h2>
+<div id="legenda">Escolhe um pacote para veres a legenda aqui...</div>
 </div>
+
+<p class="rodape">VJ DIVULGA 🔥 A tua marca, o nosso alcance 📍</p>
+</div>
+
+<div class="barra">
+<button type="button" class="btn-pub" onclick="publicar()">🚀 PUBLICAR NO IG + FB</button>
+</div>
+
 <script>
-var fotoLink=''; var videoLink=''; var tipo='foto';
+var fotoLink=''; var videoLink=''; var tipo='foto'; var validadeSel='';
+function atualizar(){
+  var t=document.getElementById('titulo').value||'Titulo';
+  var p=document.getElementById('preco').value||'0';
+  var tel=document.getElementById('telefone').value||'879143639';
+  var d=document.getElementById('descricao').value;
+  var txt='🔥 '+t+' - '+p+' MT\n'+d;
+  if(validadeSel) txt+='\n⏰ Validade da divulgacao: '+validadeSel+'.';
+  txt+='\n📲 Telefone: '+tel+'\n👉 WhatsApp: https://wa.me/258'+tel.replace(/\D/g,'')+'\n#VJDivulga #Matola #Maputo';
+  document.getElementById('legenda').innerText=txt;
+}
+function validade(el,v){
+  validadeSel=v;
+  var btns=document.querySelectorAll('#validadeBtns button');
+  for(var i=0;i<btns.length;i++){btns[i].classList.remove('ativo');}
+  if(el) el.classList.add('ativo');
+  document.getElementById('validadeTxt').innerText=v?'✅ Validade escolhida: '+v:'';
+  atualizar();
+}
 function modo(t){
-  var b1=document.getElementById('btnDiv'); var b2=document.getElementById('btnEbook');
-  b1.classList.remove('ativo'); b2.classList.remove('ativo');
+  document.getElementById('btnDiv').classList.remove('ativo');
+  document.getElementById('btnEbook').classList.remove('ativo');
   if(t=='ebook'){
-    b2.classList.add('ativo');
+    document.getElementById('btnEbook').classList.add('ativo');
     document.getElementById('cardPacotes').style.display='none';
     document.getElementById('titulo').value='E-book Cao Saudavel';
     document.getElementById('preco').value='500';
     document.getElementById('descricao').value='Aprende a cuidar do teu cao. Guia completo: alimentacao, vacinas e cuidados diarios.';
+    validade(null,'');
   } else {
-    b1.classList.add('ativo');
+    document.getElementById('btnDiv').classList.add('ativo');
     document.getElementById('cardPacotes').style.display='block';
     document.getElementById('titulo').value='';
     document.getElementById('preco').value='';
     document.getElementById('descricao').value='';
+    atualizar();
   }
 }
 function tipoMidia(t){
   tipo=t;
   document.getElementById('btnFoto').classList.remove('ativo');
   document.getElementById('btnVideo').classList.remove('ativo');
-  if(t=='video') document.getElementById('btnVideo').classList.add('ativo');
-  else document.getElementById('btnFoto').classList.add('ativo');
+  document.getElementById(t=='video'?'btnVideo':'btnFoto').classList.add('ativo');
 }
-function escolher(el,t,p,d){
+function escolher(el,t,p,d,v){
   var todos=document.querySelectorAll('.pacote');
   for(var i=0;i<todos.length;i++){todos[i].classList.remove('ativo');}
   el.classList.add('ativo');
   document.getElementById('titulo').value=t;
   document.getElementById('preco').value=p;
   document.getElementById('descricao').value=d;
+  var btns=document.querySelectorAll('#validadeBtns button');
+  for(var i=0;i<btns.length;i++){ if(btns[i].innerText.toLowerCase()==v) validade(btns[i],v); }
+  atualizar();
 }
 async function tentarEnviar(file){
-  // 1) Litterbox 72h
-  try{
-    var f1=new FormData(); f1.append('reqtype','fileupload'); f1.append('time','72h'); f1.append('fileToUpload',file);
-    var r1=await fetch('https://litterbox.catbox.moe/resources/internals/api.php',{method:'POST',body:f1});
-    var t1=(await r1.text()).trim();
-    if(t1.indexOf('http')==0) return t1;
-  }catch(e){}
-  // 2) Catbox
-  try{
-    var f2=new FormData(); f2.append('reqtype','fileupload'); f2.append('fileToUpload',file);
-    var r2=await fetch('https://catbox.moe/user/api.php',{method:'POST',body:f2});
-    var t2=(await r2.text()).trim();
-    if(t2.indexOf('http')==0) return t2;
-  }catch(e){}
-  // 3) Uguu
-  try{
-    var f3=new FormData(); f3.append('files[]',file);
-    var r3=await fetch('https://uguu.se/upload?output=json',{method:'POST',body:f3});
-    var j3=await r3.json();
-    if(j3.files && j3.files[0] && j3.files[0].url) return j3.files[0].url;
-  }catch(e){}
+  try{var f1=new FormData();f1.append('reqtype','fileupload');f1.append('time','72h');f1.append('fileToUpload',file);
+  var r1=await fetch('https://litterbox.catbox.moe/resources/internals/api.php',{method:'POST',body:f1});
+  var t1=(await r1.text()).trim(); if(t1.indexOf('http')==0) return t1;}catch(e){}
+  try{var f2=new FormData();f2.append('reqtype','fileupload');f2.append('fileToUpload',file);
+  var r2=await fetch('https://catbox.moe/user/api.php',{method:'POST',body:f2});
+  var t2=(await r2.text()).trim(); if(t2.indexOf('http')==0) return t2;}catch(e){}
+  try{var f3=new FormData();f3.append('files[]',file);
+  var r3=await fetch('https://uguu.se/upload?output=json',{method:'POST',body:f3});
+  var j3=await r3.json(); if(j3.files&&j3.files[0]&&j3.files[0].url) return j3.files[0].url;}catch(e){}
   return '';
 }
-async function enviarFicheiro(file, isVideo){
-  document.getElementById('msg').innerText='A enviar... espera, video demora mais...';
-  if(isVideo){
-    document.getElementById('previewVideo').src=URL.createObjectURL(file);
-    document.getElementById('previewVideo').style.display='block';
-  } else {
-    document.getElementById('preview').src=URL.createObjectURL(file);
-    document.getElementById('preview').style.display='block';
-  }
+async function enviarFicheiro(file,isVideo){
+  document.getElementById('msg').innerText='⏳ A enviar... espera, vídeo demora mais...';
+  if(isVideo){var pv=document.getElementById('previewVideo');pv.src=URL.createObjectURL(file);pv.style.display='block';}
+  else{var pf=document.getElementById('preview');pf.src=URL.createObjectURL(file);pf.style.display='block';}
   var link=await tentarEnviar(file);
-  if(!link){ document.getElementById('msg').innerText='Falhou nos 3 servidores. Verifica internet e tenta outra vez.'; return; }
-  if(isVideo){ videoLink=link; document.getElementById('video').value=link; tipoMidia('video'); }
-  else { fotoLink=link; document.getElementById('foto').value=link; }
-  document.getElementById('msg').innerText='Pronto! Agora clica PUBLICAR. '+link;
+  if(!link){document.getElementById('msg').innerText='❌ Falhou nos 3 servidores. Verifica internet e tenta outra vez.';return;}
+  if(isVideo){videoLink=link;document.getElementById('video').value=link;tipoMidia('video');}
+  else{fotoLink=link;document.getElementById('foto').value=link;}
+  document.getElementById('msg').innerText='✅ Pronto! Agora clica PUBLICAR.';
 }
-document.getElementById('ficheiro').addEventListener('change',function(e){ if(e.target.files[0]) enviarFicheiro(e.target.files[0], false); });
-document.getElementById('ficheiroVideo').addEventListener('change',function(e){ if(e.target.files[0]) enviarFicheiro(e.target.files[0], true); });
+document.getElementById('ficheiro').addEventListener('change',function(e){if(e.target.files[0])enviarFicheiro(e.target.files[0],false);});
+document.getElementById('ficheiroVideo').addEventListener('change',function(e){if(e.target.files[0])enviarFicheiro(e.target.files[0],true);});
 function publicar(){
   var titulo=document.getElementById('titulo').value;
   var preco=document.getElementById('preco').value;
   var telefone=document.getElementById('telefone').value;
   var descricao=document.getElementById('descricao').value;
-  if(telefone) descricao = descricao + ' Telefone: ' + telefone;
+  if(validadeSel) descricao+=' ⏰ Validade da divulgacao: '+validadeSel+'.';
+  if(telefone) descricao+=' 📲 Telefone: '+telefone+' 👉 WhatsApp: https://wa.me/258'+telefone.replace(/\D/g,'');
   var foto=document.getElementById('foto').value||fotoLink;
   var video=document.getElementById('video').value||videoLink;
-  if(tipo=='video' && !video){ alert('Video ainda nao carregou. Espera dizer Pronto!'); return; }
-  if(tipo=='foto' && !foto){ alert('Foto ainda nao carregou. Espera dizer Pronto!'); return; }
-  var base = (tipo=='video') ? 'https://hook.eu1.make.com/7rxvsabe6ktul2n9g4ufadvmreyip8bm' : 'https://hook.eu1.make.com/q15yme7dchti6zp061cho7tiwxookq9u';
-  var url=base+'?titulo='+encodeURIComponent(titulo)+'&preco='+encodeURIComponent(preco)+'&descricao='+encodeURIComponent(descricao)+'&foto='+encodeURIComponent(foto)+'&video='+encodeURIComponent(video)+'&tipo='+encodeURIComponent(tipo);
+  if(tipo=='video'&&!video){alert('Vídeo ainda não carregou. Espera dizer Pronto!');return;}
+  if(tipo=='foto'&&!foto){alert('Foto ainda não carregou. Espera dizer Pronto!');return;}
+  var base=(tipo=='video')?'https://hook.eu1.make.com/7rxvsabe6ktul2n9g4ufadvmreyip8bm':'https://hook.eu1.make.com/q15yme7dchti6zp061cho7tiwxookq9u';
+  var url=base+'?titulo='+encodeURIComponent(titulo)+'&preco='+encodeURIComponent(preco)+'&descricao='+encodeURIComponent(descricao)+'&foto='+encodeURIComponent(foto)+'&video='+encodeURIComponent(video)+'&tipo='+encodeURIComponent(tipo)+'&validade='+encodeURIComponent(validadeSel)+'&telefone='+encodeURIComponent(telefone);
   window.open(url,'_blank');
-  document.getElementById('msg').innerText = (tipo=='video') ? 'Video enviado para Reels!' : 'Foto enviada para Post!';
+  document.getElementById('msg').innerText=(tipo=='video')?'🎬 Vídeo enviado para Reels!':'📸 Foto enviada para Post!';
 }
+atualizar();
 </script>
 </body>
 </html>
