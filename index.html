@@ -1,134 +1,42 @@
 <!DOCTYPE html>
-<html lang="pt">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>V.J - Divulga | Painel</title>
+<html lang="pt"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VJ DIVULGA - Pedir Divulgação</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f0f2f5;margin:0;padding:15px}
-h1{text-align:center;color:#1877F2}
-.card{background:white;border-radius:12px;padding:15px;max-width:500px;margin:0 auto 20px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
-button{padding:11px 14px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px}
-.btn-add{width:100%;background:#1877F2;color:white;padding:14px;font-size:16px}
-.btn-pub{background:#00c853;color:white;flex:1}
-.btn-edit{background:#ff9800;color:white;flex:1}
-.btn-del{background:#ff3b30;color:white;flex:1}
-.prod{background:white;border-radius:12px;overflow:hidden;max-width:500px;margin:0 auto 15px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.prod img{width:100%;height:280px;object-fit:cover}
-.prod-info{padding:14px}
-.prod-info h3{margin:0 0 5px}
-.price{color:#00a650;font-weight:bold;font-size:18px}
-.actions{display:flex;gap:8px;margin-top:10px}
-#preview{width:100%;height:200px;object-fit:cover;border-radius:8px;display:none;margin-top:8px}
-.small{font-size:12px;color:#666;text-align:center}
-</style>
-</head>
-<body>
-<h1>📢 V.J - Divulga</h1>
-<p class="small">Painel de Publicação - FB + IG Automático</p>
+*{box-sizing:border-box}body{font-family:Arial;background:#0f0f0f;color:#fff;margin:0}
+.top{background:linear-gradient(135deg,#FFD700,#FF6B00);color:#000;padding:22px 16px;text-align:center}
+.top h1{margin:0;font-size:28px}.wrap{padding:16px;max-width:480px;margin:auto}
+.card{background:#1a1a1a;border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{color:#FFD700;font-size:18px;margin:0 0 10px}
+.pacotes{display:flex;gap:8px}.pacote{flex:1;background:#222;border:2px solid #333;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer}
+.pacote.ativo{border-color:#FFD700;background:#2a2300}.pacote small{color:#FFD700;font-weight:bold}
+input,textarea{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:none;font-size:16px;background:#222;color:#fff}
+button{width:100%;padding:16px;border:none;border-radius:12px;font-weight:bold;font-size:18px;background:#25D366;color:#fff}
+</style></head><body>
+<div class="top"><h1>VJ DIVULGA 🔥</h1><p>A tua marca a circular em Matola & Maputo</p></div>
+<div class="wrap">
+<div class="card"><h2>📢 PUBLICIDADE NO IG + FB</h2>
+<p>✅ Status + Grupos + Facebook + Instagram<br>✅ Cliente fala contigo direto no WhatsApp<br><br>
+⭐ Simples - 150 MT<br>🔥 Destaque - 300 MT<br>👑 Premium - 500 MT<br><br>
+Pagamento: M-Pesa | e-Mola | mKesh</p></div>
 
-<div class="card">
-<h3 id="formTitle">+ Novo Produto</h3>
-<input id="titulo" placeholder="Ex: Tenis Nike Air - Tamanho 42">
-<input id="preco" type="number" placeholder="Preço em MZN - Ex: 2500">
-<input id="foto" placeholder="Link da foto - Ex: https://...jpg">
-<input type="file" id="fileInput" accept="image/*">
-<img id="preview">
-<textarea id="desc" placeholder="Descrição (opcional)"></textarea>
-<button class="btn-add" onclick="salvar()">💾 Guardar Produto</button>
-<p class="small">Dica: Para foto, faz upload no imgbb.com e cola o link aqui.<br>Ou usa link do Google Drive público.</p>
-</div>
+<div class="card"><h2>1. Escolhe o Pacote</h2><div class="pacotes">
+<div class="pacote" onclick="escolher(this,'Simples - 150 MT')"><b>Simples</b><br><small>150 MT</small></div>
+<div class="pacote" onclick="escolher(this,'Destaque - 300 MT')"><b>Destaque</b><br><small>300 MT</small></div>
+<div class="pacote" onclick="escolher(this,'Premium - 500 MT')"><b>Premium</b><br><small>500 MT</small></div>
+</div></div>
 
-<div id="lista"></div>
-
+<div class="card"><h2>2. Os Teus Dados</h2>
+<input id="nome" placeholder="Teu nome / nome do negócio">
+<input id="numero" placeholder="Teu WhatsApp">
+<textarea id="desc" rows="3" placeholder="O que queres divulgar?"></textarea>
+<button onclick="pedir()">💬 PEDIR NO WHATSAPP</button>
+<p style="font-size:13px;color:#ccc;text-align:center">Depois de clicar, manda a foto/vídeo no WhatsApp</p>
+</div></div>
 <script>
-let produtos = JSON.parse(localStorage.getItem('vj_produtos') || '[]');
-let editIndex = -1;
-let fotoBase64 = '';
-
-const WEBHOOK = 'https://hook.eu1.make.com/siyp2ytdokvh7b2drxm9m8vtz6fy653z';
-
-document.getElementById('fileInput').addEventListener('change', function(e){
-  let f = e.target.files[0];
-  if(!f) return;
-  let r = new FileReader();
-  r.onload = function(ev){
-    fotoBase64 = ev.target.result;
-    document.getElementById('preview').src = fotoBase64;
-    document.getElementById('preview').style.display='block';
-    alert('Foto carregada para pré-visualizar! Para publicar no FB/IG, cola também o LINK da foto no campo em cima (imgbb.com). O FB não aceita foto do teu telemóvel direto.');
-  };
-  r.readAsDataURL(f);
-});
-
-function salvar(){
-  let t = document.getElementById('titulo').value.trim();
-  let p = document.getElementById('preco').value.trim();
-  let f = document.getElementById('foto').value.trim();
-  let d = document.getElementById('desc').value.trim();
-  if(!t || !p){ alert('Preenche título e preço!'); return; }
-  if(!f && fotoBase64) f = fotoBase64;
-  if(!f){ alert('Coloca o link da foto!'); return; }
-  let obj = {titulo:t, preco:p, foto:f, desc:d};
-  if(editIndex >= 0){ produtos[editIndex]=obj; editIndex=-1; document.getElementById('formTitle').innerText='+ Novo Produto'; }
-  else { produtos.unshift(obj); }
-  localStorage.setItem('vj_produtos', JSON.stringify(produtos));
-  document.getElementById('titulo').value=''; document.getElementById('preco').value=''; document.getElementById('foto').value=''; document.getElementById('desc').value='';
-  document.getElementById('preview').style.display='none';
-  render();
-  alert('Guardado! ✅');
-}
-
-function render(){
-  let html='';
-  produtos.forEach((p,i)=>{
-    html += `<div class="prod">
-      <img src="${p.foto}">
-      <div class="prod-info">
-        <h3>${p.titulo}</h3>
-        <div class="price">${p.preco} MZN</div>
-        <p>${p.desc||''}</p>
-        <div class="actions">
-          <button class="btn-pub" onclick="publicar(${i})">🚀 Publicar FB+IG</button>
-          <button class="btn-edit" onclick="editar(${i})">✏️ Editar</button>
-          <button class="btn-del" onclick="apagar(${i})">🗑️ Apagar</button>
-        </div>
-      </div>
-    </div>`;
-  });
-  document.getElementById('lista').innerHTML = html || '<p style="text-align:center;color:#666">Nenhum produto ainda. Adiciona o primeiro em cima!</p>';
-}
-
-function publicar(i){
-  let p = produtos[i];
-  if(!p.foto.startsWith('http')){ alert('Para publicar no FB/IG, a foto tem de ser um LINK (http...). Faz upload no imgbb.com e edita o produto com o link.'); return; }
-  if(!confirm('Publicar "'+p.titulo+'" no Facebook e Instagram?')) return;
-  let url = WEBHOOK + '?titulo=' + encodeURIComponent(p.titulo + ' - ' + p.preco + ' MZN - ' + (p.desc||'')) + '&preco=' + encodeURIComponent(p.preco) + '&foto=' + encodeURIComponent(p.foto);
-  // Abre em nova aba para enviar
-  window.open(url, '_blank');
-  alert('A enviar... ✅ Verifica o Facebook e Instagram em 10 segundos!');
-}
-
-function editar(i){
-  let p = produtos[i];
-  document.getElementById('titulo').value=p.titulo;
-  document.getElementById('preco').value=p.preco;
-  document.getElementById('foto').value=p.foto;
-  document.getElementById('desc').value=p.desc||'';
-  editIndex=i;
-  document.getElementById('formTitle').innerText='✏️ A Editar: '+p.titulo;
-  window.scrollTo(0,0);
-}
-
-function apagar(i){
-  if(!confirm('Apagar "'+produtos[i].titulo+'"?')) return;
-  produtos.splice(i,1);
-  localStorage.setItem('vj_produtos', JSON.stringify(produtos));
-  render();
-}
-render();
-</script>
-</body>
-</html>
+var pacote='Simples - 150 MT';
+function escolher(el,p){document.querySelectorAll('.pacote').forEach(x=>x.classList.remove('ativo'));el.classList.add('ativo');pacote=p}
+function pedir(){
+var t='Olá VJ DIVULGA, quero divulgar!%0A%0APacote: '+encodeURIComponent(pacote)+'%0ANome/Negócio: '+encodeURIComponent(document.getElementById('nome').value)+'%0AMeu WhatsApp: '+encodeURIComponent(document.getElementById('numero').value)+'%0AO que quero divulgar: '+encodeURIComponent(document.getElementById('desc').value);
+window.open('https://wa.me/258879143639?text='+t,'_blank')}
+</script></body></html>
