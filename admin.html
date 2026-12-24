@@ -18,4 +18,13 @@ input,textarea{width:100%;padding:14px;margin:7px 0;border-radius:13px;border:2p
 <div class="wrap">
 <div class="card"><h2>📢 A TUA MARCA A CIRCULAR!</h2><p>💰 Simples 150 MT • Destaque 300 MT • Premium 500 MT<br>📚 E-book Cão Saudável: 500 MT<br>💳 M-Pesa | e-Mola | mKesh<br>📲 WhatsApp: 879143639</p></div>
 <div class="card"><h2>1️⃣ O que queres vender?</h2><div class="tipo"><button id="btnDiv" class="ativo" onclick="modo('d')">📢 DIVULGAÇÃO</button><button id="btnEbook" onclick="modo('e')">📚 E-BOOK</button></div></div>
-<div class="card" id="cardPacotes"><h2
+<div class="card" id="cardPacotes"><h2<div class="card" id="cardPacotes"><h2>2️⃣ Escolhe o Pacote 💎</h2><div class="pacotes">
+<button class="pacote" onclick="escolher(this,'Simples','150','1 dia')">⚡<b>Simples</b><span class="preco">150 MT</span><small>1 dia</small></button>
+<button class="pacote" onclick="escolher(this,'Destaque','300','3 dias')"><span class="selo">🔥 MAIS VENDIDO</span>🚀<b>Destaque</b><span class="preco">300 MT</span><small>3 dias</small></button>
+<button class="pacote" onclick="escolher(this,'Premium','500','7 dias')">👑<b>Premium</b><span class="preco">500 MT</span><small>7 dias</small></button>
+</div></div>
+<div class="card" id="cardLoja"><h2>3️⃣ Tipo de Loja 🏪</h2><div class="lojas" id="lojaBtns">
+<button onclick="loja(this,'Roupas','👕 Roupa nova disponivel! Bom preco.')">👕 Roupas</button>
+<button onclick="loja(this,'Salao','💇 Salao aberto! Marca ja.')">💇 Salão</button>
+<button onclick="loja(this,'Beleza','💄 Beleza disponivel! Encomenda ja.')">💄 Beleza</button>
+<button onclick="loja(this,'Perfumaria','🌸 Perfumes originais! Encomenda ja.')">🌸 Perfumaria</button>
