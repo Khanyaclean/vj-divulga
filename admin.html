@@ -18,6 +18,9 @@ body{font-family:Arial;background:#080808;color:white;margin:0;padding-bottom:95
 .tipo{display:flex;gap:8px;flex-wrap:wrap}
 .tipo button{flex:1;background:#222;color:white;border:2px solid #333;border-radius:14px;padding:15px 5px;font-weight:bold;font-size:15px;transition:.2s}
 .tipo button.ativo{border-color:#FFD700;background:linear-gradient(135deg,#3a2d00,#222);transform:scale(1.04);box-shadow:0 0 15px rgba(255,215,0,.5)}
+.lojas{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.lojas button{background:#222;color:white;border:2px solid #333;border-radius:14px;padding:16px 5px;font-weight:bold;font-size:15px;transition:.2s}
+.lojas button.ativo{border-color:#FFD700;background:linear-gradient(135deg,#3a2d00,#222);transform:scale(1.03);box-shadow:0 0 15px rgba(255,215,0,.5)}
 .pacotes{display:flex;gap:9px}
 .pacote{flex:1;position:relative;background:#222;border:2px solid #333;border-radius:16px;padding:18px 5px 13px;text-align:center;cursor:pointer;color:white;transition:.2s}
 .pacote.ativo{border-color:#FFD700;background:linear-gradient(160deg,#3a2d00,#1a1a1a);transform:translateY(-4px) scale(1.03);box-shadow:0 10px 20px rgba(255,215,0,.35)}
@@ -46,7 +49,6 @@ button{cursor:pointer}
 <p>📍 Matola • Maputo • Moçambique 🇲🇿</p>
 <span class="badge">📱 FB + IG + STATUS + GRUPOS</span>
 </div>
-
 <div class="wrap">
 <div class="card publi">
 <h2>📢 A TUA MARCA A CIRCULAR!</h2>
@@ -55,7 +57,6 @@ button{cursor:pointer}
 💳 Pagamento: <b>M-Pesa | e-Mola | mKesh</b><br>
 📲 WhatsApp: <b>879143639</b></p>
 </div>
-
 <div class="card">
 <h2>1️⃣ O que queres vender?</h2>
 <div class="tipo">
@@ -63,7 +64,6 @@ button{cursor:pointer}
 <button type="button" id="btnEbook" onclick="modo('ebook')">📚 E-BOOK</button>
 </div>
 </div>
-
 <div class="card" id="cardPacotes">
 <h2>2️⃣ Escolhe o Pacote 💎</h2>
 <div class="pacotes">
@@ -72,153 +72,14 @@ button{cursor:pointer}
 <button type="button" class="pacote" onclick="escolher(this,'Premium - Divulgacao','500','Maximo alcance + Site. Status + Grupos + Facebook + Instagram.','7 dias')">👑<b>Premium</b><span class="preco">500 MT</span><small>⏰ 7 dias</small></button>
 </div>
 </div>
-
-<div class="card">
-<h2>3️⃣ Validade da Divulgação ⏰</h2>
-<div class="tipo" id="validadeBtns">
-<button type="button" onclick="validade(this,'1 dia')">1 DIA</button>
-<button type="button" onclick="validade(this,'3 dias')">3 DIAS</button>
-<button type="button" onclick="validade(this,'7 dias')">7 DIAS</button>
-<button type="button" onclick="validade(this,'15 dias')">15 DIAS</button>
-<button type="button" onclick="validade(this,'30 dias')">30 DIAS</button>
-</div>
-<p id="validadeTxt" style="color:#FFD700;text-align:center;font-weight:bold"></p>
-</div>
-
-<div class="card">
-<h2>4️⃣ Foto ou Vídeo? 🎬</h2>
-<div class="tipo">
-<button type="button" id="btnFoto" class="ativo" onclick="tipoMidia('foto')">📸 FOTO</button>
-<button type="button" id="btnVideo" onclick="tipoMidia('video')">🎬 VÍDEO / REEL</button>
-</div>
-</div>
-
-<div class="card">
-<h2>5️⃣ Dados do Anúncio ✍️</h2>
-<input id="titulo" placeholder="🏷️ Título - ex: Loja da Maria" oninput="atualizar()">
-<input id="preco" placeholder="💰 Preço - ex: 150" oninput="atualizar()">
-<input id="telefone" placeholder="📲 Telefone / WhatsApp - ex: 879143639" oninput="atualizar()">
-<textarea id="descricao" rows="3" placeholder="📝 Descrição do anúncio..." oninput="atualizar()"></textarea>
-<button type="button" class="btn-foto" onclick="document.getElementById('ficheiro').click()">📸 ESCOLHER FOTO DA GALERIA</button>
-<button type="button" class="btn-video" onclick="document.getElementById('ficheiroVideo').click()">🎬 ESCOLHER VÍDEO DA GALERIA</button>
-<input type="file" id="ficheiro" accept="image/*" style="display:none">
-<input type="file" id="ficheiroVideo" accept="video/*" style="display:none">
-<img id="preview">
-<video id="previewVideo" controls></video>
-<input id="foto" placeholder="🔗 Ou cola link da foto">
-<input id="video" placeholder="🔗 Ou cola link do vídeo">
-<p id="msg"></p>
-</div>
-
-<div class="card">
-<h2>👀 Como vai sair no FB + IG</h2>
-<div id="legenda">Escolhe um pacote para veres a legenda aqui...</div>
-</div>
-
-<p class="rodape">VJ DIVULGA 🔥 A tua marca, o nosso alcance 📍</p>
-</div>
-
-<div class="barra">
-<button type="button" class="btn-pub" onclick="publicar()">🚀 PUBLICAR NO IG + FB</button>
-</div>
-
-<script>
-var fotoLink=''; var videoLink=''; var tipo='foto'; var validadeSel='';
-function atualizar(){
-  var t=document.getElementById('titulo').value||'Titulo';
-  var p=document.getElementById('preco').value||'0';
-  var tel=document.getElementById('telefone').value||'879143639';
-  var d=document.getElementById('descricao').value;
-  var txt='🔥 '+t+' - '+p+' MT\n'+d;
-  if(validadeSel) txt+='\n⏰ Validade da divulgacao: '+validadeSel+'.';
-  txt+='\n📲 Telefone: '+tel+'\n👉 WhatsApp: https://wa.me/258'+tel.replace(/\D/g,'')+'\n#VJDivulga #Matola #Maputo';
-  document.getElementById('legenda').innerText=txt;
-}
-function validade(el,v){
-  validadeSel=v;
-  var btns=document.querySelectorAll('#validadeBtns button');
-  for(var i=0;i<btns.length;i++){btns[i].classList.remove('ativo');}
-  if(el) el.classList.add('ativo');
-  document.getElementById('validadeTxt').innerText=v?'✅ Validade escolhida: '+v:'';
-  atualizar();
-}
-function modo(t){
-  document.getElementById('btnDiv').classList.remove('ativo');
-  document.getElementById('btnEbook').classList.remove('ativo');
-  if(t=='ebook'){
-    document.getElementById('btnEbook').classList.add('ativo');
-    document.getElementById('cardPacotes').style.display='none';
-    document.getElementById('titulo').value='E-book Cao Saudavel';
-    document.getElementById('preco').value='500';
-    document.getElementById('descricao').value='Aprende a cuidar do teu cao. Guia completo: alimentacao, vacinas e cuidados diarios.';
-    validade(null,'');
-  } else {
-    document.getElementById('btnDiv').classList.add('ativo');
-    document.getElementById('cardPacotes').style.display='block';
-    document.getElementById('titulo').value='';
-    document.getElementById('preco').value='';
-    document.getElementById('descricao').value='';
-    atualizar();
-  }
-}
-function tipoMidia(t){
-  tipo=t;
-  document.getElementById('btnFoto').classList.remove('ativo');
-  document.getElementById('btnVideo').classList.remove('ativo');
-  document.getElementById(t=='video'?'btnVideo':'btnFoto').classList.add('ativo');
-}
-function escolher(el,t,p,d,v){
-  var todos=document.querySelectorAll('.pacote');
-  for(var i=0;i<todos.length;i++){todos[i].classList.remove('ativo');}
-  el.classList.add('ativo');
-  document.getElementById('titulo').value=t;
-  document.getElementById('preco').value=p;
-  document.getElementById('descricao').value=d;
-  var btns=document.querySelectorAll('#validadeBtns button');
-  for(var i=0;i<btns.length;i++){ if(btns[i].innerText.toLowerCase()==v) validade(btns[i],v); }
-  atualizar();
-}
-async function tentarEnviar(file){
-  try{var f1=new FormData();f1.append('reqtype','fileupload');f1.append('time','72h');f1.append('fileToUpload',file);
-  var r1=await fetch('https://litterbox.catbox.moe/resources/internals/api.php',{method:'POST',body:f1});
-  var t1=(await r1.text()).trim(); if(t1.indexOf('http')==0) return t1;}catch(e){}
-  try{var f2=new FormData();f2.append('reqtype','fileupload');f2.append('fileToUpload',file);
-  var r2=await fetch('https://catbox.moe/user/api.php',{method:'POST',body:f2});
-  var t2=(await r2.text()).trim(); if(t2.indexOf('http')==0) return t2;}catch(e){}
-  try{var f3=new FormData();f3.append('files[]',file);
-  var r3=await fetch('https://uguu.se/upload?output=json',{method:'POST',body:f3});
-  var j3=await r3.json(); if(j3.files&&j3.files[0]&&j3.files[0].url) return j3.files[0].url;}catch(e){}
-  return '';
-}
-async function enviarFicheiro(file,isVideo){
-  document.getElementById('msg').innerText='⏳ A enviar... espera, vídeo demora mais...';
-  if(isVideo){var pv=document.getElementById('previewVideo');pv.src=URL.createObjectURL(file);pv.style.display='block';}
-  else{var pf=document.getElementById('preview');pf.src=URL.createObjectURL(file);pf.style.display='block';}
-  var link=await tentarEnviar(file);
-  if(!link){document.getElementById('msg').innerText='❌ Falhou nos 3 servidores. Verifica internet e tenta outra vez.';return;}
-  if(isVideo){videoLink=link;document.getElementById('video').value=link;tipoMidia('video');}
-  else{fotoLink=link;document.getElementById('foto').value=link;}
-  document.getElementById('msg').innerText='✅ Pronto! Agora clica PUBLICAR.';
-}
-document.getElementById('ficheiro').addEventListener('change',function(e){if(e.target.files[0])enviarFicheiro(e.target.files[0],false);});
-document.getElementById('ficheiroVideo').addEventListener('change',function(e){if(e.target.files[0])enviarFicheiro(e.target.files[0],true);});
-function publicar(){
-  var titulo=document.getElementById('titulo').value;
-  var preco=document.getElementById('preco').value;
-  var telefone=document.getElementById('telefone').value;
-  var descricao=document.getElementById('descricao').value;
-  if(validadeSel) descricao+=' ⏰ Validade da divulgacao: '+validadeSel+'.';
-  if(telefone) descricao+=' 📲 Telefone: '+telefone+' 👉 WhatsApp: https://wa.me/258'+telefone.replace(/\D/g,'');
-  var foto=document.getElementById('foto').value||fotoLink;
-  var video=document.getElementById('video').value||videoLink;
-  if(tipo=='video'&&!video){alert('Vídeo ainda não carregou. Espera dizer Pronto!');return;}
-  if(tipo=='foto'&&!foto){alert('Foto ainda não carregou. Espera dizer Pronto!');return;}
-  var base=(tipo=='video')?'https://hook.eu1.make.com/7rxvsabe6ktul2n9g4ufadvmreyip8bm':'https://hook.eu1.make.com/q15yme7dchti6zp061cho7tiwxookq9u';
-  var url=base+'?titulo='+encodeURIComponent(titulo)+'&preco='+encodeURIComponent(preco)+'&descricao='+encodeURIComponent(descricao)+'&foto='+encodeURIComponent(foto)+'&video='+encodeURIComponent(video)+'&tipo='+encodeURIComponent(tipo)+'&validade='+encodeURIComponent(validadeSel)+'&telefone='+encodeURIComponent(telefone);
-  window.open(url,'_blank');
-  document.getElementById('msg').innerText=(tipo=='video')?'🎬 Vídeo enviado para Reels!':'📸 Foto enviada para Post!';
-}
-atualizar();
-</script>
-</body>
-</html>
+<div class="card" id="cardLoja">
+<h2>3️⃣ Tipo de Loja 🏪</h2>
+<div class="lojas" id="lojaBtns">
+<button type="button" onclick="loja(this,'Roupas','👕 Novidades de roupa disponiveis! Qualidade e preco que cabe no bolso. Vem escolher o teu estilo.')">👕 Roupas</button>
+<button type="button" onclick="loja(this,'Salao','💇 Salao aberto! Cortes, trancas e penteados com acabamento profissional. Marca ja o teu horario.')">💇 Salão</button>
+<button type="button" onclick="loja(this,'Beleza','💄 Realca a tua beleza! Produtos e servicos de beleza disponiveis. Encomenda ja o teu.')">💄 Beleza</button>
+<button type="button" onclick="loja(this,'Perfumaria','🌸 Perfumes originais e cheirosos disponiveis! Cheira bem o dia todo. Encomenda ja o teu.')">🌸 Perfumaria</button>
+<button type="button" onclick="loja(this,'Comida','🍔 Comida saborosa e feita na hora! Faz ja a tua encomenda e recebe quentinho.')">🍔 Comida</button>
+<button type="button" onclick="loja(this,'Telemoveis','📱 Telemoveis e acessorios disponiveis! Bons precos e qualidade garantida. Fala connosco.')">📱 Telemóveis</button>
+<button type="button" onclick="loja(this,'Casas/Terrenos','🏠 Casa/Terreno disponivel! Boa localizacao e preco negociavel. Agenda ja a tua visita.')">🏠 Casas/Terrenos</button>
+<button type="button" onclick="loja(this,'Eventos','🎉 Evento imperdivel! Garante ja o teu lugar, vagas limitadas. Nao fiques de fora!')">🎉 Eventos</button>
