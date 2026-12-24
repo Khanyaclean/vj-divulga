@@ -10,8 +10,11 @@
 .card h2{color:#FFD700;font-size:18px;margin:0 0 10px}
 .pacotes{display:flex;gap:8px}.pacote{flex:1;background:#222;border:2px solid #333;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer}
 .pacote.ativo{border-color:#FFD700;background:#2a2300}.pacote small{color:#FFD700;font-weight:bold}
+.lojas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lojas button{background:#222;color:#fff;border:2px solid #333;border-radius:12px;padding:14px 5px;font-weight:bold;font-size:15px}
+.lojas button.ativo{border-color:#FFD700;background:#2a2300}
 input,textarea{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:none;font-size:16px;background:#222;color:#fff}
-button{width:100%;padding:16px;border:none;border-radius:12px;font-weight:bold;font-size:18px;background:#25D366;color:#fff}
+.btn{width:100%;padding:16px;border:none;border-radius:12px;font-weight:bold;font-size:18px;background:#25D366;color:#fff}
 </style></head><body>
 <div class="top"><h1>VJ DIVULGA 🔥</h1><p>A tua marca a circular em Matola & Maputo</p></div>
 <div class="wrap">
@@ -19,24 +22,35 @@ button{width:100%;padding:16px;border:none;border-radius:12px;font-weight:bold;f
 <p>✅ Status + Grupos + Facebook + Instagram<br>✅ Cliente fala contigo direto no WhatsApp<br><br>
 ⭐ Simples - 150 MT<br>🔥 Destaque - 300 MT<br>👑 Premium - 500 MT<br><br>
 Pagamento: M-Pesa | e-Mola | mKesh</p></div>
-
 <div class="card"><h2>1. Escolhe o Pacote</h2><div class="pacotes">
 <div class="pacote" onclick="escolher(this,'Simples - 150 MT')"><b>Simples</b><br><small>150 MT</small></div>
 <div class="pacote" onclick="escolher(this,'Destaque - 300 MT')"><b>Destaque</b><br><small>300 MT</small></div>
 <div class="pacote" onclick="escolher(this,'Premium - 500 MT')"><b>Premium</b><br><small>500 MT</small></div>
 </div></div>
-
-<div class="card"><h2>2. Os Teus Dados</h2>
+<div class="card"><h2>2. Tipo de Loja 🏪</h2><div class="lojas" id="lojaBtns">
+<button onclick="loja(this,'Roupas','Quero divulgar a minha loja de roupa.')">👕 Roupas</button>
+<button onclick="loja(this,'Salao','Quero divulgar o meu salao.')">💇 Salão</button>
+<button onclick="loja(this,'Beleza','Quero divulgar produtos/servicos de beleza.')">💄 Beleza</button>
+<button onclick="loja(this,'Perfumaria','Quero divulgar a minha perfumaria.')">🌸 Perfumaria</button>
+<button onclick="loja(this,'Comida','Quero divulgar a minha comida/restaurante.')">🍔 Comida</button>
+<button onclick="loja(this,'Telemoveis','Quero divulgar telemoveis/acessorios.')">📱 Telemóveis</button>
+<button onclick="loja(this,'Casas/Terrenos','Quero divulgar casa/terreno.')">🏠 Casas/Terrenos</button>
+<button onclick="loja(this,'Eventos','Quero divulgar um evento.')">🎉 Eventos</button>
+<button onclick="loja(this,'Musica','Quero divulgar a minha musica.')">🎵 Música</button>
+<button onclick="loja(this,'Outra Loja','Quero divulgar o meu negocio.')">➕ Outra Loja</button>
+</div></div>
+<div class="card"><h2>3. Os Teus Dados</h2>
 <input id="nome" placeholder="Teu nome / nome do negócio">
 <input id="numero" placeholder="Teu WhatsApp">
 <textarea id="desc" rows="3" placeholder="O que queres divulgar?"></textarea>
-<button onclick="pedir()">💬 PEDIR NO WHATSAPP</button>
+<button class="btn" onclick="pedir()">💬 PEDIR NO WHATSAPP</button>
 <p style="font-size:13px;color:#ccc;text-align:center">Depois de clicar, manda a foto/vídeo no WhatsApp</p>
 </div></div>
 <script>
-var pacote='Simples - 150 MT';
+var pacote='Simples - 150 MT',tipoLoja='';
 function escolher(el,p){document.querySelectorAll('.pacote').forEach(x=>x.classList.remove('ativo'));el.classList.add('ativo');pacote=p}
+function loja(el,t,d){document.querySelectorAll('#lojaBtns button').forEach(x=>x.classList.remove('ativo'));el.classList.add('ativo');tipoLoja=t;document.getElementById('desc').value=d}
 function pedir(){
-var t='Olá VJ DIVULGA, quero divulgar!%0A%0APacote: '+encodeURIComponent(pacote)+'%0ANome/Negócio: '+encodeURIComponent(document.getElementById('nome').value)+'%0AMeu WhatsApp: '+encodeURIComponent(document.getElementById('numero').value)+'%0AO que quero divulgar: '+encodeURIComponent(document.getElementById('desc').value);
+var t='Olá VJ DIVULGA, quero divulgar!%0A%0APacote: '+encodeURIComponent(pacote)+'%0ATipo de Loja: '+encodeURIComponent(tipoLoja)+'%0ANome/Negócio: '+encodeURIComponent(document.getElementById('nome').value)+'%0AMeu WhatsApp: '+encodeURIComponent(document.getElementById('numero').value)+'%0AO que quero divulgar: '+encodeURIComponent(document.getElementById('desc').value);
 window.open('https://wa.me/258879143639?text='+t,'_blank')}
 </script></body></html>
