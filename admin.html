@@ -52,4 +52,13 @@ input,textarea{width:100%;padding:14px;margin:7px 0;border-radius:13px;border:2p
 <input id="foto" placeholder="🔗 Link da foto"><input id="video" placeholder="🔗 Link do vídeo">
 <p id="msg"></p></div>
 <div class="card"><h2>👀 Como vai sair</h2><div id="legenda"></div></div>
-</div><div class="barra"><button class="btn-pub" onclick="publicar()">🚀 PUBLICAR NO IG + FB</button></div>
+</div><div class="barra"><button class="btn-pub" onclick="publicar()">🚀 PUBLICAR NO IG + FB</button></div><script>
+let fotoLink='',videoLink='',tipo='foto',validadeSel='',categoriaSel='';
+const $=id=>document.getElementById(id);
+function atualizar(){let tel=$('telefone').value||'879143639';let txt='🔥 '+($('titulo').value||'Titulo')+' - '+($('preco').value||'0')+' MT\n'+$('descricao').value;if(categoriaSel)txt+='\n🏪 '+categoriaSel;if(validadeSel)txt+='\n⏰ '+validadeSel;txt+='\n📲 '+tel+'\n👉 https://wa.me/258'+tel.replace(/\D/g,'');$('legenda').innerText=txt}
+function loja(el,c,m){categoriaSel=c;document.querySelectorAll('#lojaBtns button').forEach(b=>b.classList.remove('ativo'));el.classList.add('ativo');$('lojaTxt').innerText='✅ '+c;$('descricao').value=m;atualizar()}
+function validade(el,v){validadeSel=v;document.querySelectorAll('#validadeBtns button').forEach(b=>b.classList.remove('ativo'));if(el)el.classList.add('ativo');$('validadeTxt').innerText=v?'✅ '+v:'';atualizar()}
+function modo(t){let e=t=='e';$('btnEbook').classList.toggle('ativo',e);$('btnDiv').classList.toggle('ativo',!e);$('cardPacotes').style.display=e?'none':'block';$('cardLoja').style.display=e?'none':'block';if(e){$('titulo').value='E-book Cao Saudavel';$('preco').value='500';$('descricao').value='Guia completo de cuidados.'}atualizar()}
+function tipoMidia(t){tipo=t;$('btnFoto').classList.toggle('ativo',t=='foto');$('btnVideo').classList.toggle('ativo',t=='video')}
+function escolher(el,t,p,v){document.querySelectorAll('.pacote').forEach(b=>b.classList.remove('ativo'));el.classList.add('ativo');$('titulo').value=t;$('preco').value=p;document.querySelectorAll('#validadeBtns button').forEach(b=>{if(b.innerText.toLowerCase()==v)validade(b,v)});atualizar()}
+</script>
