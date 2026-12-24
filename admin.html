@@ -61,4 +61,20 @@ function validade(el,v){validadeSel=v;document.querySelectorAll('#validadeBtns b
 function modo(t){let e=t=='e';$('btnEbook').classList.toggle('ativo',e);$('btnDiv').classList.toggle('ativo',!e);$('cardPacotes').style.display=e?'none':'block';$('cardLoja').style.display=e?'none':'block';if(e){$('titulo').value='E-book Cao Saudavel';$('preco').value='500';$('descricao').value='Guia completo de cuidados.'}atualizar()}
 function tipoMidia(t){tipo=t;$('btnFoto').classList.toggle('ativo',t=='foto');$('btnVideo').classList.toggle('ativo',t=='video')}
 function escolher(el,t,p,v){document.querySelectorAll('.pacote').forEach(b=>b.classList.remove('ativo'));el.classList.add('ativo');$('titulo').value=t;$('preco').value=p;document.querySelectorAll('#validadeBtns button').forEach(b=>{if(b.innerText.toLowerCase()==v)validade(b,v)});atualizar()}
-</script>
+</script><script>
+async function enviar(file,vid){$('msg').innerText='⏳ A enviar...';let el=vid?$('previewVideo'):$('preview');el.src=URL.createObjectURL(file);el.style.display='block';let link='';
+for(let u of['https://litterbox.catbox.moe/resources/internals/api.php','https://catbox.moe/user/api.php']){try{let f=new FormData();f.append('reqtype','fileupload');f.append('time','72h');f.append('fileToUpload',file);let t=(await(await fetch(u,{method:'POST',body:f})).text()).trim();if(t.startsWith('http')){link=t;break}}catch(e){}}
+if(!link){$('msg').innerText='❌ Falhou, tenta outra vez';return}
+if(vid){videoLink=link;$('video').value=link;tipoMidia('video')}else{fotoLink=link;$('foto').value=link}
+$('msg').innerText='✅ Pronto! Clica PUBLICAR'}
+$('ficheiro').onchange=e=>e.target.files[0]&&enviar(e.target.files[0],false);
+$('ficheiroVideo').onchange=e=>e.target.files[0]&&enviar(e.target.files[0],true);
+function publicar(){let foto=$('foto').value||fotoLink,video=$('video').value||videoLink;
+if(tipo=='foto'&&!foto)return alert('Foto ainda não carregou');
+if(tipo=='video'&&!video)return alert('Vídeo ainda não carregou');
+let d=$('descricao').value+(categoriaSel?' 🏪 '+categoriaSel:'')+(validadeSel?' ⏰ '+validadeSel:'');
+let base=tipo=='video'?'https://hook.eu1.make.com/7rxvsabe6ktul2n9g4ufadvmreyip8bm':'https://hook.eu1.make.com/q15yme7dchti6zp061cho7tiwxookq9u';
+window.open(base+'?titulo='+encodeURIComponent($('titulo').value)+'&preco='+encodeURIComponent($('preco').value)+'&descricao='+encodeURIComponent(d)+'&foto='+encodeURIComponent(foto)+'&video='+encodeURIComponent(video)+'&tipo='+tipo+'&categoria='+encodeURIComponent(categoriaSel)+'&telefone='+encodeURIComponent($('telefone').value),'_blank');
+$('msg').innerText='✅ Enviado!'}
+atualizar();
+</script></body></html>
