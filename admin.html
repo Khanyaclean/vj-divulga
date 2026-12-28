@@ -56,23 +56,27 @@ function modo(t){document.getElementById('btnDiv').classList.toggle('ativo',t!='
 function tipoMidia(t){tipo=t;document.getElementById('btnFoto').classList.toggle('ativo',t=='foto');document.getElementById('btnVideo').classList.toggle('ativo',t=='video');}
 function escolher(el,t,p,d,v){document.querySelectorAll('.pacote').forEach(b=>b.classList.remove('ativo'));el.classList.add('ativo');document.getElementById('titulo').value=t;document.getElementById('preco').value=p;document.getElementById('descricao').value=d;document.querySelectorAll('#validadeBtns button').forEach(b=>{if(b.innerText.toLowerCase()==v)validade(b,v)});atualizar();}
 async function tentarEnviar(file){
+ var nome='vj'+Date.now()+(file.name.match(/\.\w+$/)||['.mp4'])[0];
  var tentativas=[
-  async()=>{var f=new FormData();f.append('reqtype','fileupload');f.append('time','72h');f.append('fileToUpload',file);var r=await fetch('https://litterbox.catbox.moe/resources/internals/api.php',{method:'POST',body:f});var t=(await r.text()).trim();if(t.indexOf('http')!=0)throw 0;return t;},
-  async()=>{var f=new FormData();f.append('reqtype','fileupload');f.append('fileToUpload',file);var r=await fetch('https://catbox.moe/user/api.php',{method:'POST',body:f});var t=(await r.text()).trim();if(t.indexOf('http')!=0)throw 0;return t;},
-  async()=>{var f=new FormData();f.append('files[]',file);var r=await fetch('https://uguu.se/upload?output=json',{method:'POST',body:f});var j=await r.json();if(!j.files||!j.files[0].url)throw 0;return j.files[0].url;},
-  async()=>{var f=new FormData();f.append('file',file);var r=await fetch('https://pixeldrain.com/api/file',{method:'POST',body:f});var j=await r.json();if(!j.id)throw 0;return 'https://pixeldrain.com/api/file/'+j.id;},
-  async()=>{var f=new FormData();f.append('file',file);var r=await fetch('https://0x0.st',{method:'POST',body:f});var t=(await r.text()).trim();if(t.indexOf('http')!=0)throw 0;return t;}
+  async()=>{var f=new FormData();f.append('files[]',file,nome);var r=await fetch('https://qu.ax/upload.php',{method:'POST',body:f});var j=await r.json();if(!j.files||!j.files[0].url)throw 0;return j.files[0].url;},
+  async()=>{var f=new FormData();f.append('files[]',file,nome);var r=await fetch('https://pomf.lain.la/upload.php',{method:'POST',body:f});var j=await r.json();if(!j.files||!j.files[0].url)throw 0;return j.files[0].url;},
+  async()=>{var url='https://filebin.net/vj'+Date.now()+'/'+nome;var r=await fetch(url,{method:'POST',headers:{'Content-Type':file.type||'video/mp4'},body:file});if(!r.ok)throw 0;return url;},
+  async()=>{var f=new FormData();f.append('file',file,nome);var r=await fetch('https://temp.sh/upload',{method:'POST',body:f});var t=(await r.text()).trim();var m=t.match(/https?:\/\/\S+/);if(!m)throw 0;return m[0];},
+  async()=>{var f=new FormData();f.append('file',file,nome);var r=await fetch('https://d.iboost.ua/api/anon/upload?format=text',{method:'POST',body:f});var t=(await r.text()).trim();if(t.indexOf('http')!=0)throw 0;return t;},
+  async()=>{var r=await fetch('https://c-v.sh/'+nome,{method:'PUT',body:file});var t=(await r.text()).trim();var m=t.match(/https?:\/\/\S+/);if(!m)throw 0;return m[0];},
+  async()=>{var f=new FormData();f.append('reqtype','fileupload');f.append('time','72h');f.append('fileToUpload',file,nome);var r=await fetch('https://litterbox.catbox.moe/resources/internals/api.php',{method:'POST',body:f});var t=(await r.text()).trim();if(t.indexOf('http')!=0)throw 0;return t;}
  ];
  for(var i=0;i<tentativas.length;i++){document.getElementById('msg').innerText='⏳ A enviar... servidor '+(i+1)+' de '+tentativas.length+', não feches.';try{return await tentativas[i]();}catch(e){}}
  return '';
 }
 async function enviarFicheiro(file,isVideo){
+ document.getElementById('foto').value='';document.getElementById('video').value='';fotoLink='';videoLink='';
  if(isVideo){var pv=document.getElementById('previewVideo');pv.src=URL.createObjectURL(file);pv.style.display='block';tipoMidia('video');}
  else{var pf=document.getElementById('preview');pf.src=URL.createObjectURL(file);pf.style.display='block';tipoMidia('foto');}
  var link=await tentarEnviar(file);
  if(!link){document.getElementById('msg').innerText='❌ Falhou em todos. Manda-me print.';return;}
  if(isVideo){videoLink=link;document.getElementById('video').value=link;}else{fotoLink=link;document.getElementById('foto').value=link;}
- document.getElementById('msg').innerText='✅ Pronto! Link criado. Agora clica PUBLICAR.';
+ document.getElementById('msg').innerText='✅ Pronto! Link criado. Manda print antes de publicar.';
 }
 document.getElementById('ficheiro').addEventListener('change',e=>{if(e.target.files[0])enviarFicheiro(e.target.files[0],false)});
 document.getElementById('ficheiroVideo').addEventListener('change',e=>{if(e.target.files[0])enviarFicheiro(e.target.files[0],true)});
