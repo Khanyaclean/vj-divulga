@@ -45,7 +45,9 @@ input,textarea{width:100%;padding:14px;margin:7px 0;border-radius:13px;border:2p
 <button type="button" class="btn-video" onclick="document.getElementById('ficheiroVideo').click()">🎬 ESCOLHER VÍDEO DA GALERIA</button>
 <input type="file" id="ficheiro" accept="image/*" style="display:none"><input type="file" id="ficheiroVideo" accept="video/*" style="display:none">
 <img id="preview"><video id="previewVideo" controls></video>
-<input id="foto" placeholder="🔗 Link da foto aparece aqui sozinho"><input id="video" placeholder="🔗 Link do vídeo aparece aqui sozinho"><p id="msg"></p></div>
+<input id="foto" placeholder="🔗 Link da foto aparece aqui sozinho" oninput="if(this.value.trim())tipoMidia('foto')">
+<input id="video" placeholder="🔗 Link do vídeo aparece aqui sozinho" oninput="if(this.value.trim())tipoMidia('video')">
+<p id="msg"></p></div>
 <div class="card"><h2>👀 Como vai sair no FB + IG</h2><div id="legenda"></div></div></div>
 <div class="barra"><button type="button" class="btn-pub" onclick="publicar()">🚀 PUBLICAR NO IG + FB</button></div>
 <script>
@@ -59,10 +61,10 @@ async function tentarEnviar(file){
  var nome='vj'+Date.now()+'.mp4';
  if(file.type.indexOf('image')==0)nome='vj'+Date.now()+'.jpg';
  var tentativas=[
+  async()=>{var f=new FormData();f.append('reqtype','fileupload');f.append('fileToUpload',file,nome);var r=await fetch('https://catbox.moe/user/api.php',{method:'POST',body:f});var t=(await r.text()).trim();if(t.indexOf('http')!=0)throw 0;return t;},
   async()=>{var f=new FormData();f.append('files[]',file,nome);var r=await fetch('https://uguu.se/upload',{method:'POST',body:f});var j=await r.json();if(!j.files||!j.files[0].url)throw 0;return j.files[0].url;},
   async()=>{var f=new FormData();f.append('reqtype','fileupload');f.append('time','72h');f.append('fileToUpload',file,nome);var r=await fetch('https://litterbox.catbox.moe/resources/internals/api.php',{method:'POST',body:f});var t=(await r.text()).trim();if(t.indexOf('http')!=0)throw 0;return t;},
-  async()=>{var f=new FormData();f.append('files[]',file,nome);var r=await fetch('https://pomf.lain.la/upload.php',{method:'POST',body:f});var j=await r.json();if(!j.files||!j.files[0].url)throw 0;return j.files[0].url;},
-  async()=>{var f=new FormData();f.append('file',file,nome);var r=await fetch('https://temp.sh/upload',{method:'POST',body:f});var t=(await r.text()).trim();var m=t.match(/https?:\/\/\S+/);if(!m)throw 0;return m[0];}
+  async()=>{var f=new FormData();f.append('files[]',file,nome);var r=await fetch('https://pomf.lain.la/upload.php',{method:'POST',body:f});var j=await r.json();if(!j.files||!j.files[0].url)throw 0;return j.files[0].url;}
  ];
  for(var i=0;i<tentativas.length;i++){document.getElementById('msg').innerText='⏳ A enviar... servidor '+(i+1)+' de '+tentativas.length+', não feches.';try{return await tentativas[i]();}catch(e){}}
  return '';
@@ -82,9 +84,9 @@ function publicar(){
  var titulo=document.getElementById('titulo').value,preco=document.getElementById('preco').value,telefone=document.getElementById('telefone').value,descricao=document.getElementById('descricao').value;
  if(validadeSel)descricao+=' ⏰ Validade da divulgacao: '+validadeSel+'.';
  if(telefone)descricao+=' 📲 Telefone: '+telefone+' 👉 WhatsApp: https://wa.me/258'+telefone.replace(/\D/g,'');
- var foto=document.getElementById('foto').value||fotoLink,video=document.getElementById('video').value||videoLink;
- if(tipo=='video'&&!video){alert('Espera o vídeo dizer Pronto!');return;}
- if(tipo=='foto'&&!foto){alert('Espera a foto dizer Pronto!');return;}
+ var foto=document.getElementById('foto').value.trim()||fotoLink,video=document.getElementById('video').value.trim()||videoLink;
+ if(tipo=='video'){foto='';if(video.indexOf('http')!=0){alert('Espera o vídeo dizer Pronto!');return;}}
+ if(tipo=='foto'){video='';if(foto.indexOf('http')!=0){alert('Espera a foto dizer Pronto!');return;}}
  var base=tipo=='video'?'https://hook.eu1.make.com/7rxvsabe6ktul2n9g4ufadvmreyip8bm':'https://hook.eu1.make.com/q15yme7dchti6zp061cho7tiwxookq9u';
  window.open(base+'?titulo='+encodeURIComponent(titulo)+'&preco='+encodeURIComponent(preco)+'&descricao='+encodeURIComponent(descricao)+'&foto='+encodeURIComponent(foto)+'&video='+encodeURIComponent(video)+'&tipo='+encodeURIComponent(tipo)+'&validade='+encodeURIComponent(validadeSel)+'&telefone='+encodeURIComponent(telefone),'_blank');
  document.getElementById('msg').innerText='🎬 Enviado para o Make!';
