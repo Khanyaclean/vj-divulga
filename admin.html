@@ -58,23 +58,28 @@ function modo(t){document.getElementById('btnDiv').classList.toggle('ativo',t!='
 function tipoMidia(t){tipo=t;document.getElementById('btnFoto').classList.toggle('ativo',t=='foto');document.getElementById('btnVideo').classList.toggle('ativo',t=='video');}
 function escolher(el,t,p,d,v){document.querySelectorAll('.pacote').forEach(b=>b.classList.remove('ativo'));el.classList.add('ativo');document.getElementById('titulo').value=t;document.getElementById('preco').value=p;document.getElementById('descricao').value=d;document.querySelectorAll('#validadeBtns button').forEach(b=>{if(b.innerText.toLowerCase()==v)validade(b,v)});atualizar();}
 async function tentarEnviar(file){
- var nome='vj'+Date.now()+'.mp4';
- if(file.type.indexOf('image')==0)nome='vj'+Date.now()+'.jpg';
- var tentativas=[
-  async()=>{var f=new FormData();f.append('reqtype','fileupload');f.append('fileToUpload',file,nome);var r=await fetch('https://catbox.moe/user/api.php',{method:'POST',body:f});var t=(await r.text()).trim();if(t.indexOf('http')!=0)throw 0;return t;},
-  async()=>{var f=new FormData();f.append('files[]',file,nome);var r=await fetch('https://uguu.se/upload',{method:'POST',body:f});var j=await r.json();if(!j.files||!j.files[0].url)throw 0;return j.files[0].url;},
-  async()=>{var f=new FormData();f.append('reqtype','fileupload');f.append('time','72h');f.append('fileToUpload',file,nome);var r=await fetch('https://litterbox.catbox.moe/resources/internals/api.php',{method:'POST',body:f});var t=(await r.text()).trim();if(t.indexOf('http')!=0)throw 0;return t;},
-  async()=>{var f=new FormData();f.append('files[]',file,nome);var r=await fetch('https://pomf.lain.la/upload.php',{method:'POST',body:f});var j=await r.json();if(!j.files||!j.files[0].url)throw 0;return j.files[0].url;}
- ];
- for(var i=0;i<tentativas.length;i++){document.getElementById('msg').innerText='⏳ A enviar... servidor '+(i+1)+' de '+tentativas.length+', não feches.';try{return await tentativas[i]();}catch(e){}}
- return '';
+ document.getElementById('msg').innerText='⏳ A enviar para o Cloudinary, não feches.';
+ var tipoFicheiro=file.type.indexOf('image')==0?'image':'video';
+ var f=new FormData();
+ f.append('file',file);
+ f.append('upload_preset','VJ-DIVULGA');
+ try{
+  var r=await fetch('https://api.cloudinary.com/v1_1/geqt0ldk/'+tipoFicheiro+'/upload',{method:'POST',body:f});
+  var j=await r.json();
+  if(j.secure_url)return j.secure_url;
+  document.getElementById('msg').innerText='❌ Cloudinary recusou: '+JSON.stringify(j);
+  return '';
+ }catch(e){
+  document.getElementById('msg').innerText='❌ Sem ligação ao Cloudinary. Tenta outra vez.';
+  return '';
+ }
 }
 async function enviarFicheiro(file,isVideo){
  document.getElementById('foto').value='';document.getElementById('video').value='';fotoLink='';videoLink='';
  if(isVideo){var pv=document.getElementById('previewVideo');pv.src=URL.createObjectURL(file);pv.style.display='block';tipoMidia('video');}
  else{var pf=document.getElementById('preview');pf.src=URL.createObjectURL(file);pf.style.display='block';tipoMidia('foto');}
  var link=await tentarEnviar(file);
- if(!link){document.getElementById('msg').innerText='❌ Falhou em todos. Manda-me print.';return;}
+ if(!link)return;
  if(isVideo){videoLink=link;document.getElementById('video').value=link;}else{fotoLink=link;document.getElementById('foto').value=link;}
  document.getElementById('msg').innerText='✅ Pronto! '+link;
 }
